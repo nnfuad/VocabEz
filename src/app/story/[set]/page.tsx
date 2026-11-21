@@ -125,12 +125,12 @@ export default function HistoricalStoryPage() {
     setQuizFinished(false);
   };
 
-  if (!story || ![1, 2, 3, 4, 5].includes(setNum)) {
+  if (!story || ![1, 2, 3, 4, 5, 6].includes(setNum)) {
     return (
       <div className="max-w-2xl mx-auto py-16 text-center select-none space-y-4">
         <h1 className="text-2xl font-black text-gray-900 dark:text-white">Story Not Found</h1>
         <p className="text-sm text-gray-500">
-          Historical stories are currently available for Sets 1, 2, 3, 4, and 5.
+          Historical stories are currently available for Sets 1 through 6.
         </p>
         <div className="flex flex-wrap justify-center gap-2 pt-4">
           <Link
@@ -162,6 +162,12 @@ export default function HistoricalStoryPage() {
             className="px-4 py-2 rounded-2xl bg-slate-700 text-white text-xs font-black uppercase tracking-wider"
           >
             Set 5: Germany (1989)
+          </Link>
+          <Link
+            href="/story/6"
+            className="px-4 py-2 rounded-2xl bg-red-700 text-white text-xs font-black uppercase tracking-wider"
+          >
+            Set 6: Ideology (1848)
           </Link>
         </div>
       </div>
@@ -260,6 +266,16 @@ export default function HistoricalStoryPage() {
           >
             Set 5: Germany (1989)
           </Link>
+          <Link
+            href="/story/6"
+            className={`px-3 py-1.5 rounded-xl whitespace-nowrap transition ${
+              setNum === 6
+                ? 'bg-[#E53E3E] text-white shadow-sm'
+                : 'text-gray-500 hover:text-gray-900 dark:hover:text-white'
+            }`}
+          >
+            Set 6: Ideology (1848)
+          </Link>
         </div>
       </div>
 
@@ -274,7 +290,9 @@ export default function HistoricalStoryPage() {
             ? 'bg-gradient-to-r from-rose-700 via-red-700 to-amber-700 border-red-900'
             : setNum === 4
             ? 'bg-gradient-to-r from-amber-600 via-rose-600 to-red-700 border-rose-900'
-            : 'bg-gradient-to-r from-slate-700 via-zinc-700 to-stone-800 border-stone-900'
+            : setNum === 5
+            ? 'bg-gradient-to-r from-slate-700 via-zinc-700 to-stone-800 border-stone-900'
+            : 'bg-gradient-to-r from-red-800 via-rose-900 to-neutral-900 border-red-950'
         }`}
       >
         <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
@@ -626,6 +644,14 @@ export default function HistoricalStoryPage() {
                     className="px-5 py-3 rounded-2xl bg-[#CE82FF] text-white text-xs font-black uppercase tracking-wider hover:bg-[#B86BE6] transition"
                   >
                     Next: Set 5 (Germany)
+                  </Link>
+                )}
+                {setNum === 5 && (
+                  <Link
+                    href="/story/6"
+                    className="px-5 py-3 rounded-2xl bg-[#E53E3E] text-white text-xs font-black uppercase tracking-wider hover:bg-[#C53030] transition"
+                  >
+                    Next: Set 6 (Ideology)
                   </Link>
                 )}
                 <Link

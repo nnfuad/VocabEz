@@ -21,7 +21,7 @@ export interface StoryParagraph {
 }
 
 export interface HistoricalStory {
-  setNumber: 1 | 2 | 3 | 4 | 5;
+  setNumber: 1 | 2 | 3 | 4 | 5 | 6;
   title: string;
   subtitle: string;
   historicalPeriod: string;
@@ -34,8 +34,8 @@ export interface HistoricalStory {
   questions: StoryQuizQuestion[];
 }
 
-export const HISTORICAL_STORIES: Record<1 | 2 | 3 | 4 | 5, HistoricalStory> = {
-1: {
+export const HISTORICAL_STORIES: Record<1 | 2 | 3 | 4 | 5 | 6, HistoricalStory> = {
+  1: {
   "setNumber": 1,
   "title": "The Twilight of the Republic: Cicero, Caesar, and the Ides of March (44 BCE)",
   "subtitle": "Experience the betrayal, philosophy, and collapse of Roman democracy through all 30 Set 1 vocabulary words.",
@@ -3727,13 +3727,749 @@ export const HISTORICAL_STORIES: Record<1 | 2 | 3 | 4 | 5, HistoricalStory> = {
       "explanation": "'Heterogeneous' describes something composed of parts of different kinds; diverse and varied in composition."
     }
   ]
+},
+  6: {
+  "setNumber": 6,
+  "title": "Two Paths from the Factory Floor: The Ideological Schism of Socialism and Communism (1848–1989)",
+  "subtitle": "Trace the fiery debates, philosophical ruptures, and historical experiments that pitted reformist social democracy against revolutionary state communism from Victorian industrial mills to the fall of the Iron Curtain.",
+  "historicalPeriod": "1848 – 1989 CE (19th-Century Political Philosophy to the Cold War)",
+  "readTimeMinutes": 10,
+  "heroBadge": "Comparative Political Philosophy",
+  "introSummary": "In the shadow of 19th-century steam engines and coal mines, two radical visions arose to confront the brutalities of unfettered industrial capitalism: socialism and communism. While both shared a common heritage—seeking collective emancipation from wage exploitation—they diverged profoundly in theory, economics, and human governance. From Robert Owen's cooperative experiments to Karl Marx's revolutionary manifesto, from Eduard Bernstein's democratic revisionism to Vladimir Lenin's vanguard state, this multi-perspective chronicle examines how the quest for human equality fractured into competing models of parliamentary welfare and totalitarian planning.",
+  "keyFigures": [
+    {
+      "name": "Karl Marx & Friedrich Engels",
+      "role": "Authors of The Communist Manifesto and Das Kapital, architects of scientific socialism"
+    },
+    {
+      "name": "Eduard Bernstein",
+      "role": "German theorist and SPD leader whose 'Evolutionary Socialism' pioneered democratic social democracy"
+    },
+    {
+      "name": "Rosa Luxemburg",
+      "role": "Polish-German revolutionary Marxist and author of 'Reform or Revolution'"
+    },
+    {
+      "name": "Vladimir Lenin",
+      "role": "Leader of the Bolshevik Revolution and author of 'The State and Revolution', establishing the Soviet state"
+    },
+    {
+      "name": "Clement Attlee",
+      "role": "Post-war British Prime Minister who implemented democratic socialist welfare reforms including the NHS"
+    }
+  ],
+  "paragraphs": [
+    {
+      "id": 1,
+      "subtitle": "I. The Smoke of the Mills and Utopian Daydreams (1800–1840s)",
+      "text": "During the first decades of the Industrial Revolution, blackened cotton mills in Manchester and iron foundries in the Ruhr produced unprecedented wealth alongside harrowing human misery. Early reformers, such as Robert Owen in Scotland and Henri de Saint-Simon in France, sought to alleviate the destitution of overworked children through cooperative communities and educational experiments. Thinkers like Charles Fourier added an aesthetic dimension to labor, arguing that work should harmonize with human creative joy. However, later critics dismissed these paternalistic utopias as spurious daydreams that relied on the goodwill of wealthy benefactors rather than confronting systemic power.",
+      "targetWords": [
+        "alleviate",
+        "aesthetic",
+        "spurious"
+      ]
+    },
+    {
+      "id": 2,
+      "subtitle": "II. Marx, Engels, and the Scientific Manifesto (1848)",
+      "text": "In February 1848, amidst continent-wide revolution, Karl Marx and Friedrich Engels published a concise pamphlet that altered world history: The Communist Manifesto. Dismissing moralizing preachers, Marx insisted upon an empirical analysis of historical materialism, contending that all recorded history was the chronicle of class struggle between owners of capital and propertyless wage laborers. Marx argued that bourgeois society reduced human relations to cold cash transactions, rendering legal freedoms merely transient illusions for starving workers. Soon, the red banner and socialist pamphlets became ubiquitous across European union halls.",
+      "targetWords": [
+        "empirical",
+        "transient",
+        "ubiquitous"
+      ]
+    },
+    {
+      "id": 3,
+      "subtitle": "III. Trade Union Militancy and the Rise of Parties (1860s–1880s)",
+      "text": "Across Western Europe, factory owners and the titled elite acted as if they were entitled to unrestrained accumulation, resisting minimum wages and workplace safety laws. In response, trade unions began to proliferate through textile factories, coal pits, and railway depots. Through dogged perseverance, organized laborers secured legal recognition, the ten-hour workday, and the right to strike. The First International, founded in London in 1864, brought together diverse radicals, but fierce factional disputes between Marxists and anarchists under Mikhail Bakunin revealed deep fissures over the nature of state authority.",
+      "targetWords": [
+        "entitled",
+        "proliferate",
+        "dogged"
+      ]
+    },
+    {
+      "id": 4,
+      "subtitle": "IV. Eduard Bernstein and the Evolutionary Hypothesis (1890s)",
+      "text": "By the close of the 19th century, history seemed to confound Marx's darkest predictions: capitalism had not collapsed into catastrophic immiseration; instead, wages rose, life expectancy expanded, and workers won the right to vote. In Germany, the intellectual Eduard Bernstein scandalized orthodox theorists by arguing that modern institutions were becoming tractable through parliamentary democracy. Bernstein maintained that socialists should bolster public housing, social security, and labor legislation step by step, an approach analogous to British Fabian gradualism that laid the bedrock for modern democratic social democracy.",
+      "targetWords": [
+        "tractable",
+        "bolster",
+        "analogous"
+      ]
+    },
+    {
+      "id": 5,
+      "subtitle": "V. The Firebrand Rebuttal: Reform or Revolution? (1899–1910s)",
+      "text": "Bernstein's evolutionary reformism triggered a furious backlash from revolutionary purists. The brilliant Polish-German activist Rosa Luxemburg penned her scathing treatise Reform or Revolution, denouncing parliamentary gradualism as a bourgeois affectation designed to tranquilize class consciousness. Luxemburg argued that legal reforms were a specious substitute for authentic emancipation: legislative concessions might soften the blow of capitalist exploitation, but only mass strikes and the revolutionary seizure of the means of production could dismantle the profit system. Her pertinacious advocacy preserved orthodox revolutionary doctrine within European socialist debate.",
+      "targetWords": [
+        "affectation",
+        "specious",
+        "pertinacious"
+      ]
+    },
+    {
+      "id": 6,
+      "subtitle": "VI. The Cataclysm of 1914 and the Broken International",
+      "text": "The definitive rupture between reformists and revolutionaries arrived not on paper, but in the trenches of World War I. For decades, socialist congresses had pledged that workers of different nations would never slaughter one another on behalf of imperialist rivalries. Yet in August 1914, socialist deputies in Berlin, Paris, and London succumbed to chauvinistic war hysteria, voting to fund national military budgets. Pacifists like Karl Liebknecht took to public squares to admonish party leaders for their betrayal, accusing them of attempting to dissemble their craven surrender to militarism.",
+      "targetWords": [
+        "chauvinistic",
+        "admonish",
+        "dissemble"
+      ]
+    },
+    {
+      "id": 7,
+      "subtitle": "VII. Red October and the Bolshevik Rupture (1917–1920)",
+      "text": "In war-ravaged Russia, Vladimir Lenin seized the opportunity to subvert the fragile provisional government that had replaced the Tsar. In his radical 1917 treatise The State and Revolution, Lenin castigated moderate socialists as timorous reformists who feared the crucible of civil war. Lenin established a disciplined vanguard party to exercise the 'dictatorship of the proletariat', dismissing critics who deemed it presumptuous for a centralized cadre to dictate the destiny of millions. When the Communist International (Comintern) met in Moscow in 1920, it imposed the rigid Twenty-One Conditions, expelling all moderate socialists and cementing a global divorce between Soviet-style Communism and parliamentary Social Democracy that lasted throughout the 20th century.",
+      "targetWords": [
+        "subvert",
+        "timorous",
+        "presumptuous"
+      ]
+    },
+    {
+      "id": 8,
+      "subtitle": "VIII. Contrasting the Twin Philosophies: Mixed Economy vs. Central Command",
+      "text": "To any rigorous connoisseur of political theory, the core distinctions between socialism and communism are structural, economic, and institutional. Democratic socialism embraces a mixed economy, democratic elections, freedom of the press, and public welfare cushions alongside private enterprise. By contrast, Marxist-Leninist communism demands complete state ownership of all production, central Gosplan economic directives, and single-party rule. Orthodox materialists rejected purely subjectivebased moral appeals, insisting upon strict dialectical laws to underscore why incrementalism could never transcend the contradictions of capital.",
+      "targetWords": [
+        "connoisseur",
+        "subjectivebased",
+        "underscore"
+      ]
+    },
+    {
+      "id": 9,
+      "subtitle": "IX. Post-War Divergence: The Nordic Safety Net vs. Soviet Stagnation (1945–1970s)",
+      "text": "Following the destruction of World War II, the two philosophies materialized into dramatically different state models. In Britain, Clement Attlee's Labour government created the National Health Service (NHS), while Sweden and Norway perfected the Nordic Model, combining robust collective bargaining with capitalist enterprise. In the Soviet Union, central planning achieved rapid heavy industrialization, but soon produced empty store shelves, bureaucratic cynicism, and venal apparatchiks who hoarded consumer goods. These internal inefficiencies failed to engender genuine prosperity, contrasting sharply with the administrative probity and high living standards of Scandinavian social democracy.",
+      "targetWords": [
+        "venal",
+        "engender",
+        "probity"
+      ]
+    },
+    {
+      "id": 10,
+      "subtitle": "X. The Fall of the Iron Curtain and the Living Legacy (1989–Present)",
+      "text": "The collapse of the Berlin Wall in 1989 and the dissolution of the USSR in 1991 demonstrated that citizens refused to venerate an authoritarian police state that promised a worker's paradise while denying basic civic liberties. The tortuous history of 20th-century political economy revealed that neither dogmatic state control nor unfettered capitalism could dupe citizens indefinitely. Today, while Soviet-style command communism remains largely discarded, democratic socialist and social democratic principles continue to shape modern public healthcare, pensions, and labor rights across the democratic world.",
+      "targetWords": [
+        "venerate",
+        "tortuous",
+        "dupe"
+      ]
+    }
+  ],
+  "allTargetWords": [
+    "admonish",
+    "aesthetic",
+    "affectation",
+    "alleviate",
+    "analogous",
+    "bolster",
+    "chauvinistic",
+    "connoisseur",
+    "dissemble",
+    "dogged",
+    "dupe",
+    "empirical",
+    "engender",
+    "entitled",
+    "pertinacious",
+    "presumptuous",
+    "probity",
+    "proliferate",
+    "specious",
+    "spurious",
+    "subjectivebased",
+    "subvert",
+    "timorous",
+    "tortuous",
+    "tractable",
+    "transient",
+    "ubiquitous",
+    "underscore",
+    "venal",
+    "venerate"
+  ],
+  "questions": [
+    {
+      "id": "set6-q1",
+      "category": "historical_fact",
+      "prompt": "Which influential 1848 text by Karl Marx and Friedrich Engels asserted that 'The history of all hitherto existing society is the history of class struggles'?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The Communist Manifesto",
+          "isCorrect": true
+        },
+        {
+          "id": "b",
+          "text": "Das Kapital",
+          "isCorrect": false
+        },
+        {
+          "id": "c",
+          "text": "The Wealth of Nations",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "text": "The Social Contract",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "Commissioned by the Communist League and published in London in February 1848, The Communist Manifesto by Marx and Engels laid out the theoretical foundations of historical materialism and class struggle."
+    },
+    {
+      "id": "set6-q2",
+      "category": "historical_fact",
+      "prompt": "Which German socialist thinker pioneered 'evolutionary socialism' (reformism), arguing that socialism could be achieved through gradual parliamentary democracy?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Eduard Bernstein",
+          "isCorrect": true
+        },
+        {
+          "id": "b",
+          "text": "Vladimir Lenin",
+          "isCorrect": false
+        },
+        {
+          "id": "c",
+          "text": "Leon Trotsky",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "text": "Joseph Stalin",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "In his 1899 work 'Evolutionary Socialism', Eduard Bernstein broke with Marxist orthodoxy by proposing that capitalism was adaptable and that democratic legislation, rather than violent revolution, was the true vehicle for working-class advancement."
+    },
+    {
+      "id": "set6-q3",
+      "category": "historical_fact",
+      "prompt": "What famous slogan did Karl Marx use in his 'Critique of the Gotha Programme' (1875) to define the distribution principle of a fully realized communist society?",
+      "options": [
+        {
+          "id": "a",
+          "text": "'From each according to his ability, to each according to his needs'",
+          "isCorrect": true
+        },
+        {
+          "id": "b",
+          "text": "'No taxation without representation'",
+          "isCorrect": false
+        },
+        {
+          "id": "c",
+          "text": "'Workers of the world, unite and elect'",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "text": "'To the victor go the spoils of the market'",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "Marx distinguished between the transitional socialist stage ('to each according to his contribution') and the ultimate phase of higher communism: 'From each according to his ability, to each according to his needs'."
+    },
+    {
+      "id": "set6-q4",
+      "category": "historical_fact",
+      "prompt": "Which revolutionary pamphlet written by Vladimir Lenin in 1917 argued that the bourgeois state must be smashed by force and replaced with the dictatorship of the proletariat?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The State and Revolution",
+          "isCorrect": true
+        },
+        {
+          "id": "b",
+          "text": "What Is to Be Done?",
+          "isCorrect": false
+        },
+        {
+          "id": "c",
+          "text": "Imperialism, the Highest Stage of Capitalism",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "text": "Left-Wing Communism: An Infantile Disorder",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "In 'The State and Revolution', written on the eve of the October Revolution in 1917, Lenin argued against parliamentary gradualism, insisting that the capitalist state apparatus cannot be reformed from within."
+    },
+    {
+      "id": "set6-q5",
+      "category": "historical_fact",
+      "prompt": "What is the primary structural difference in economic ownership between democratic socialism / social democracy and Soviet-style communism?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Social democracy maintains a mixed economy with public services and private enterprise, while communism mandates total state ownership of all production",
+          "isCorrect": true
+        },
+        {
+          "id": "b",
+          "text": "Social democracy abolishes all forms of personal money, while communism relies entirely on unregulated free banking",
+          "isCorrect": false
+        },
+        {
+          "id": "c",
+          "text": "Social democracy strictly bans labor unions, whereas communism requires independent strike committees",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "text": "There is no economic or political difference between the two systems whatsoever",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "Democratic socialism operates within a multi-party constitutional democracy utilizing mixed ownership, progressive taxation, and strong labor protections, whereas Soviet communism centralized all economic planning under single-party command."
+    },
+    {
+      "id": "set6-q6",
+      "category": "historical_fact",
+      "prompt": "Which Polish-German Marxist theorist published 'Reform or Revolution' (1899) to aggressively refute Bernstein's gradualism?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Rosa Luxemburg",
+          "isCorrect": true
+        },
+        {
+          "id": "b",
+          "text": "Clara Zetkin",
+          "isCorrect": false
+        },
+        {
+          "id": "c",
+          "text": "Emma Goldman",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "text": "Beatrice Webb",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "Rosa Luxemburg argued that parliamentary reforms only alter the surface of society, insisting that without the revolutionary overthrow of capitalism, working-class gains will always remain insecure."
+    },
+    {
+      "id": "set6-q7",
+      "category": "historical_fact",
+      "prompt": "What pivotal event in August 1914 shattered the Second International and proved that national allegiance trumped international socialist unity?",
+      "options": [
+        {
+          "id": "a",
+          "text": "European socialist parties voted in national parliaments to approve war credits for World War I",
+          "isCorrect": true
+        },
+        {
+          "id": "b",
+          "text": "The sudden death of Karl Marx in London",
+          "isCorrect": false
+        },
+        {
+          "id": "c",
+          "text": "The signing of the Treaty of Versailles in 1919",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "text": "The stock market crash of Black Tuesday",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "At the outbreak of World War I, major socialist parties—including the German SPD and French Section of the Workers' International—voted in favor of national war loans, destroying the anti-war solidarity of the Second International."
+    },
+    {
+      "id": "set6-q8",
+      "category": "historical_fact",
+      "prompt": "What set of requirements, adopted by the Comintern in 1920, forced a formal and permanent institutional split between Communist and Socialist parties worldwide?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The Twenty-One Conditions",
+          "isCorrect": true
+        },
+        {
+          "id": "b",
+          "text": "The Fourteen Points",
+          "isCorrect": false
+        },
+        {
+          "id": "c",
+          "text": "The Erfurt Program",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "text": "The Ten Commandments of Labor",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "Drafted by Lenin for the Second Congress of the Communist International, the 21 Conditions required parties seeking membership to purge all reformist elements, adopt democratic centralism, and subordinate themselves to Moscow."
+    },
+    {
+      "id": "set6-q9",
+      "category": "historical_fact",
+      "prompt": "Which British Labour Prime Minister led the post-WWII government (1945–1951) that created the National Health Service (NHS) and nationalized major public utilities?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Clement Attlee",
+          "isCorrect": true
+        },
+        {
+          "id": "b",
+          "text": "Winston Churchill",
+          "isCorrect": false
+        },
+        {
+          "id": "c",
+          "text": "Ramsay MacDonald",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "text": "Harold Wilson",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "Clement Attlee's post-war Labour government instituted the British welfare state, establishing universal healthcare free at the point of delivery through the NHS in 1948, along with pensions and unemployment insurance."
+    },
+    {
+      "id": "set6-q10",
+      "category": "historical_fact",
+      "prompt": "What term describes the socio-economic framework of Sweden, Norway, and Denmark that pairs open-market capitalism with high social spending and universal healthcare?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The Nordic (Scandinavian) Model",
+          "isCorrect": true
+        },
+        {
+          "id": "b",
+          "text": "The Warsaw Pact",
+          "isCorrect": false
+        },
+        {
+          "id": "c",
+          "text": "Laissez-faire Capitalism",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "text": "The Gosplan Directive",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "The Nordic Model combines free-market corporate capitalism with comprehensive social welfare, high union density, centralized collective bargaining, and universal public education and healthcare."
+    },
+    {
+      "id": "set6-q11",
+      "category": "vocab_in_context",
+      "targetWord": "alleviate",
+      "prompt": "In Paragraph 1, early reformers sought to 'alleviate the destitution' of factory workers. What does 'alleviate' mean?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Make suffering, deficiency, or a problem less severe",
+          "isCorrect": true
+        },
+        {
+          "id": "b",
+          "text": "Aggressively intensify and worsen an existing hardship",
+          "isCorrect": false
+        },
+        {
+          "id": "c",
+          "text": "Ignore completely and pretend does not exist",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "text": "Tax heavily through municipal tariffs",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "'Alleviate' means to make physical, emotional, or economic suffering less severe or more bearable."
+    },
+    {
+      "id": "set6-q12",
+      "category": "vocab_in_context",
+      "targetWord": "empirical",
+      "prompt": "In Paragraph 2, Marx insisted upon an 'empirical analysis of historical materialism'. What does 'empirical' mean?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Based on, concerned with, or verifiable by observation and experience rather than pure abstract theory",
+          "isCorrect": true
+        },
+        {
+          "id": "b",
+          "text": "Rooted strictly in superstitious folklore and mythology",
+          "isCorrect": false
+        },
+        {
+          "id": "c",
+          "text": "Derived exclusively from royal monarchical decree",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "text": "Purely imaginary and ungrounded in fact",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "'Empirical' refers to knowledge, methods, or analysis derived from real-world observation, concrete evidence, and verifiable experience."
+    },
+    {
+      "id": "set6-q13",
+      "category": "vocab_in_context",
+      "targetWord": "ubiquitous",
+      "prompt": "In Paragraph 2, red banners became 'ubiquitous across European union halls'. What is the meaning of 'ubiquitous'?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Present, appearing, or found everywhere",
+          "isCorrect": true
+        },
+        {
+          "id": "b",
+          "text": "Extremely rare and found only in secret vaults",
+          "isCorrect": false
+        },
+        {
+          "id": "c",
+          "text": "Strictly forbidden by local law enforcement",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "text": "Painted in gold and expensive enamel",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "'Ubiquitous' means omnipresent, widespread, or existing and encountered everywhere."
+    },
+    {
+      "id": "set6-q14",
+      "category": "vocab_in_context",
+      "targetWord": "tractable",
+      "prompt": "In Paragraph 4, Bernstein argued modern institutions were becoming 'tractable through parliamentary democracy'. What does 'tractable' mean?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Easy to control, guide, influence, or manage",
+          "isCorrect": true
+        },
+        {
+          "id": "b",
+          "text": "Stubbornly immovable, rigid, and impossible to bend",
+          "isCorrect": false
+        },
+        {
+          "id": "c",
+          "text": "Physically violent and explosive in nature",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "text": "Extremely wealthy and financially self-sufficient",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "'Tractable' describes someone or something easily controlled, influenced, persuaded, or shaped."
+    },
+    {
+      "id": "set6-q15",
+      "category": "vocab_in_context",
+      "targetWord": "bolster",
+      "prompt": "In Paragraph 4, Bernstein maintained that socialists should 'bolster public housing'. What does 'bolster' signify?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Support, strengthen, reinforce, or prop up",
+          "isCorrect": true
+        },
+        {
+          "id": "b",
+          "text": "Tear down and completely eliminate",
+          "isCorrect": false
+        },
+        {
+          "id": "c",
+          "text": "Condemn publicly in a formal speech",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "text": "Privatize and sell off to foreign investors",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "'Bolster' means to support, strengthen, build up, or fortify."
+    },
+    {
+      "id": "set6-q16",
+      "category": "vocab_in_context",
+      "targetWord": "specious",
+      "prompt": "In Paragraph 5, Rosa Luxemburg argued that legal reforms were a 'specious substitute for authentic emancipation'. What does 'specious' mean?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Superficially plausible or attractive, but actually wrong or deceptive",
+          "isCorrect": true
+        },
+        {
+          "id": "b",
+          "text": "Universally acknowledged as brilliant and true",
+          "isCorrect": false
+        },
+        {
+          "id": "c",
+          "text": "Extremely broad in physical dimensions",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "text": "Completely incomprehensible to the average reader",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "'Specious' describes an argument, claim, or promise that appears convincing or plausible on the surface, but is misleading, false, or hollow upon deeper scrutiny."
+    },
+    {
+      "id": "set6-q17",
+      "category": "vocab_in_context",
+      "targetWord": "chauvinistic",
+      "prompt": "In Paragraph 6, socialist deputies succumbed to 'chauvinistic war hysteria'. What does 'chauvinistic' mean?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Displaying aggressive, exaggerated, blind, or bellicose patriotism",
+          "isCorrect": true
+        },
+        {
+          "id": "b",
+          "text": "Deeply committed to pacifism and nonviolent resistance",
+          "isCorrect": false
+        },
+        {
+          "id": "c",
+          "text": "Intellectually sophisticated and cosmopolitan",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "text": "Quietly indifferent to foreign policy matters",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "'Chauvinistic' denotes displaying excessive, fanatical, or aggressive nationalism and prejudice in favor of one's own country or group."
+    },
+    {
+      "id": "set6-q18",
+      "category": "vocab_in_context",
+      "targetWord": "subvert",
+      "prompt": "In Paragraph 7, Lenin seized the opportunity to 'subvert the fragile provisional government'. What does 'subvert' mean?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Undermine, overturn, or overthrow the power and authority of an established institution",
+          "isCorrect": true
+        },
+        {
+          "id": "b",
+          "text": "Provide generous financial donations to stabilize a government",
+          "isCorrect": false
+        },
+        {
+          "id": "c",
+          "text": "Formally translate legal statutes into Latin",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "text": "Construct massive architectural monuments",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "'Subvert' means to undermine, destabilize, corrupt, or overthrow an established government, authority, or social order."
+    },
+    {
+      "id": "set6-q19",
+      "category": "vocab_in_context",
+      "targetWord": "subjectivebased",
+      "prompt": "In Paragraph 8, orthodox materialists rejected purely 'subjectivebased moral appeals'. What does 'subjectivebased' denote in this context?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Grounded in or influenced by personal feelings, individual tastes, and emotions rather than objective systemic analysis",
+          "isCorrect": true
+        },
+        {
+          "id": "b",
+          "text": "Derived from rigorous mathematical calculus",
+          "isCorrect": false
+        },
+        {
+          "id": "c",
+          "text": "Mandated by constitutional law",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "text": "Universally constant across all planetary civilizations",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "'Subjectivebased' refers to viewpoints, critiques, or arguments resting on personal impressions, sentiments, or subjective moral tastes rather than empirical or structural data."
+    },
+    {
+      "id": "set6-q20",
+      "category": "vocab_in_context",
+      "targetWord": "probity",
+      "prompt": "In Paragraph 9, Scandinavian social democracy was noted for its 'administrative probity'. What does 'probity' mean?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The quality of having strong moral principles, honesty, decency, and incorruptibility",
+          "isCorrect": true
+        },
+        {
+          "id": "b",
+          "text": "Extreme laziness and reluctance to carry out duties",
+          "isCorrect": false
+        },
+        {
+          "id": "c",
+          "text": "Financial bankruptcy and inability to pay debts",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "text": "Excessive vanity and obsession with physical appearance",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "'Probity' denotes complete integrity, uprightness, upright moral character, and adherence to the highest standards of honesty."
+    }
+  ]
 }
-
 };
 
 export function getHistoricalStory(setNum: number): HistoricalStory | undefined {
-  if (setNum === 1 || setNum === 2 || setNum === 3 || setNum === 4 || setNum === 5) {
-    return HISTORICAL_STORIES[setNum as 1 | 2 | 3 | 4 | 5];
+  if (setNum === 1 || setNum === 2 || setNum === 3 || setNum === 4 || setNum === 5 || setNum === 6) {
+    return HISTORICAL_STORIES[setNum as 1 | 2 | 3 | 4 | 5 | 6];
   }
   return undefined;
 }

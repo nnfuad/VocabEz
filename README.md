@@ -119,7 +119,7 @@ flowchart TD
 
 | Mode | Strategy Focus | GRE Application |
 | :--- | :--- | :--- |
-| **Historical Story Drills** | Narrative contextual immersion (Sets 1-5) | Reading comprehension & GRE vocabulary in context |
+| **Historical Story Drills** | Narrative contextual immersion (Sets 1-6) | Reading comprehension & GRE vocabulary in context |
 | **Polarity Math** | Classify connotations into `+`, `-`, or `0` | Algebraic elimination in Text Completion |
 | **Synonym Clusters** | Pair cross-set twins (*laconic* <-> *taciturn*) | Sentence Equivalence (finding twin pairs) |
 | **Antonym Traps** | Dissect extreme opposites and contrasting meanings | Identifying contrast transitions (`although`, `despite`) |
@@ -129,9 +129,9 @@ flowchart TD
 
 ---
 
-## Historical Story Drills (Sets 1-5 Available)
+## Historical Story Drills (Sets 1-6 Available)
 
-VocabEz introduces an immersive story-based learning experience specifically designed for Sets 1 through 5. Instead of isolated flashcards, learners read gripping, historically authentic narratives that weave in all 30 target words, followed by interactive quizzes testing both historical comprehension and vocabulary mastery:
+VocabEz introduces an immersive story-based learning experience specifically designed for Sets 1 through 6. Instead of isolated flashcards, learners read gripping, historically authentic narratives that weave in all 30 target words, followed by interactive quizzes testing both historical comprehension and vocabulary mastery:
 
 ### Set 1: The Twilight of the Republic (Rome, 44 BCE)
 - **Narrative Focus:** Follows the final months of the Roman Republic, Julius Caesar's perpetual dictatorship, the philosophical anguish of Marcus Tullius Cicero, and the conspiracy led by Marcus Junius Brutus on the Ides of March.
@@ -162,6 +162,12 @@ VocabEz introduces an immersive story-based learning experience specifically des
 - **Vocabulary Coverage:** All 30 words of Set 5 (*aloof*, *clangor*, *conventional*, *debunk*, *diminutive*, *discernible*, *enigmatic*, *estranged*, *extravagant*, *fanciful*, *frivolous*, *heterogeneous*, *imperious*, *impertinent*, *invasive*, *irresolute*, *laudable*, *lax*, *marginalize*, *panache*, *plodding*, *prosaic*, *remedial*, *restive*, *sporadic*, *stigmatize*, *undermine*, *utterly*, *weary*, *zealous*).
 - **Interactive Quizzes (20 Questions):** 10 questions on modern German history (Operation Rose, Stasi domestic surveillance, Leipzig Monday Demonstrations, Schabowski's press conference, Bornholmer Straße breach, German Unity Day) and 10 questions testing contextual vocabulary.
 - **Route:** [vocabez.vercel.app/story/5](https://vocabez.vercel.app/story/5)
+
+### Set 6: Two Paths from the Factory Floor: Socialism vs. Communism (1848-1989)
+- **Narrative Focus:** Examines the ideological evolution, structural differences, and historic schisms between reformist social democracy and revolutionary communism: early utopian socialism, Marx and Engels's scientific materialism, Eduard Bernstein's evolutionary revisionism, Rosa Luxemburg's revolutionary counter-critique, the 1914 collapse of the Second International, the 1917 Bolshevik Revolution, Comintern's Twenty-One Conditions, post-war British NHS and Nordic welfare models, and the fall of Soviet central command in 1989.
+- **Vocabulary Coverage:** All 30 words of Set 6 (*admonish*, *aesthetic*, *affectation*, *alleviate*, *analogous*, *bolster*, *chauvinistic*, *connoisseur*, *dissemble*, *dogged*, *dupe*, *empirical*, *engender*, *entitled*, *pertinacious*, *presumptuous*, *probity*, *proliferate*, *specious*, *spurious*, *subjectivebased*, *subvert*, *timorous*, *tortuous*, *tractable*, *transient*, *ubiquitous*, *underscore*, *venal*, *venerate*).
+- **Interactive Quizzes (20 Questions):** 10 questions on political philosophy and history (The Communist Manifesto, Eduard Bernstein, Marx's distribution principle, The State and Revolution, economic structures of mixed vs. command economies, Rosa Luxemburg, 1914 war credits, the Comintern's 21 Conditions, Clement Attlee, and the Nordic Model) and 10 questions testing contextual vocabulary.
+- **Route:** [vocabez.vercel.app/story/6](https://vocabez.vercel.app/story/6)
 
 ---
 
@@ -217,7 +223,7 @@ VocabEz/
 |   |   `-- ui/                      # Button3D, GuestWarningBanner
 |   |-- data/
 |   |   |-- enrichedVocab.json       # 810 Normalized GregMAT Words (Sets 1-27)
-|   |   `-- historicalStories.ts     # Authentic Narratives & 100 Story Quizzes (Sets 1-5)
+|   |   `-- historicalStories.ts     # Authentic Narratives & 120 Story Quizzes (Sets 1-6)
 |   |-- lib/
 |   |   |-- guestStorage.ts          # LocalStorage Engine + Supabase Cloud Sync
 |   |   |-- questionEngine.ts        # Dynamic GRE Question Generator
