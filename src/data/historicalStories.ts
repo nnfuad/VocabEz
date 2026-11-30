@@ -21,7 +21,7 @@ export interface StoryParagraph {
 }
 
 export interface HistoricalStory {
-  setNumber: 1 | 2 | 3 | 4 | 5 | 6;
+  setNumber: 1 | 2 | 3 | 4 | 5 | 6 | 7;
   title: string;
   subtitle: string;
   historicalPeriod: string;
@@ -34,7 +34,7 @@ export interface HistoricalStory {
   questions: StoryQuizQuestion[];
 }
 
-export const HISTORICAL_STORIES: Record<1 | 2 | 3 | 4 | 5 | 6, HistoricalStory> = {
+export const HISTORICAL_STORIES: Record<1 | 2 | 3 | 4 | 5 | 6 | 7, HistoricalStory> = {
   1: {
   "setNumber": 1,
   "title": "The Twilight of the Republic: Cicero, Caesar, and the Ides of March (44 BCE)",
@@ -4464,12 +4464,749 @@ export const HISTORICAL_STORIES: Record<1 | 2 | 3 | 4 | 5 | 6, HistoricalStory> 
       "explanation": "'Probity' denotes complete integrity, uprightness, upright moral character, and adherence to the highest standards of honesty."
     }
   ]
+},
+  7: {
+  "setNumber": 7,
+  "title": "The Gathering Storm: Appeasement, the Munich Betrayal, and the Battle of Britain (1935–1940)",
+  "subtitle": "Experience the collapse of European peace through the competing perspectives of Neville Chamberlain, Winston Churchill, a stunned Czechoslovak diplomat in Munich, and a fighter controller during the Blitz.",
+  "historicalPeriod": "1935 – 1940 CE (Interwar Diplomacy, Munich Crisis & Battle of Britain)",
+  "readTimeMinutes": 10,
+  "heroBadge": "Interwar Diplomacy & World War II",
+  "introSummary": "In the late 1930s, the shadows of the First World War hung heavily over European democracies. Desperate to avoid another generation of slaughtered youth, British Prime Minister Neville Chamberlain embarked on a fateful policy to appease Adolf Hitler, believing reasonable concessions could satiate a revisionist power. From the vaulted chambers of Westminster to the humiliated corridors of Munich's Führerbau, and onward to the sunlit skies over Kent during the Battle of Britain, this multi-perspective narrative follows statesmen, betrayed allies, and frontline pilots as illusions of peace crumbled into total war.",
+  "keyFigures": [
+    {
+      "name": "Neville Chamberlain",
+      "role": "British Prime Minister (1937–1940) who pursued diplomatic appeasement to avert war"
+    },
+    {
+      "name": "Winston Churchill",
+      "role": "Backbench MP and prescient critic who warned tirelessly against Nazi rearmament"
+    },
+    {
+      "name": "Jan Masaryk",
+      "role": "Czechoslovak diplomat in London who witnessed his nation's partition without representation"
+    },
+    {
+      "name": "Édouard Daladier",
+      "role": "Prime Minister of France who reluctantly signed the Munich Agreement fearing French military weakness"
+    },
+    {
+      "name": "Air Chief Marshal Hugh Dowding",
+      "role": "Commander-in-Chief of RAF Fighter Command who built Britain's radar-integrated air defense"
+    }
+  ],
+  "paragraphs": [
+    {
+      "id": 1,
+      "subtitle": "I. The Toothless League and the Slumber of the Victors (1935–1936)",
+      "text": "Two decades after the armistice of 1918, the architecture of collective security built in Geneva was crumbling. When Fascist Italy invaded Ethiopia and Nazi Germany remilitarized the Rhineland in open defiance of Versailles, the League of Nations proved incapable of enforcing any decisive military sanction. European diplomats clung to archaic diplomatic protocols suited for an earlier century, while public opinion in Britain and France sank into a soporific complacency, desperately wishing to believe that another industrial catastrophe was impossible.",
+      "targetWords": [
+        "sanction",
+        "archaic",
+        "soporific"
+      ]
+    },
+    {
+      "id": 2,
+      "subtitle": "II. The Prophet in the Wilderness (1936–1937)",
+      "text": "From the backbenches of the House of Commons, Winston Churchill observed Germany's secret factories and soaring aircraft production with dread. His speeches were remarkably prescient, accurately forecasting that concessions would merely whet the appetite of totalitarian expansion. Yet official circles in Whitehall dismissed his warnings as bombastic hyperbole. Ministers portrayed Churchill as an out-of-touch warmonger, preferring an indolent approach that postponed difficult rearmament expenditures in favor of domestic budget balancing.",
+      "targetWords": [
+        "prescient",
+        "hyperbole",
+        "indolent"
+      ]
+    },
+    {
+      "id": 3,
+      "subtitle": "III. The Austrian Shock and the Malleable Map (March 1938)",
+      "text": "In March 1938, German panzers rolled across the Austrian border in the Anschluss, erasing an independent state overnight. What Western observers witnessed was the arbitrary redrawing of sovereign borders by sheer intimidation and military display. The international community offered only diplomatic notes of protest, revealing that the map of Central Europe had become completely malleable under German coercion. To observers in Prague, this marked the emergence of an openly malign expansionism that threatened all neighboring democracies.",
+      "targetWords": [
+        "arbitrary",
+        "malign",
+        "malleable"
+      ]
+    },
+    {
+      "id": 4,
+      "subtitle": "IV. The Czechoslovak Crucible (Summer 1938)",
+      "text": "Hitler soon turned his sights upon the Sudetenland, a mountainous borderland within Czechoslovakia containing three million ethnic Germans alongside crucial military defense works. Czechoslovakia was no fragile neophyte republic; it possessed a thriving democracy, advanced arms manufacturing at Škoda, and pristine concrete fortifications dug deep into the Sudeten peaks. Yet Berlin launched an unrelenting campaign of manufactured border incidents, presenting an intransigent ultimatum demanding the immediate surrender of the territory.",
+      "targetWords": [
+        "neophyte",
+        "pristine",
+        "intransigent"
+      ]
+    },
+    {
+      "id": 5,
+      "subtitle": "V. The Munich Betrayal in the Hallway (September 29–30, 1938)",
+      "text": "Fearing European cities would be reduced to smoking ruins by aerial bombardment, Neville Chamberlain flew to Germany three times to directly appease the German dictator. At the Führerbau in Munich, Chamberlain, Daladier, Mussolini, and Hitler decided the fate of Czechoslovakia behind closed doors, while Czechoslovak envoys were forced to wait outside in the corridor like prisoners awaiting a verdict. Chamberlain celebrated the agreement with the moral platitude that he had secured 'peace with honour,' but Czech diplomats could only loathe the cynicism of great powers sacrificing a loyal democracy to buy time.",
+      "targetWords": [
+        "appease",
+        "platitude",
+        "loathe"
+      ]
+    },
+    {
+      "id": 6,
+      "subtitle": "VI. Heston Aerodrome and the Piece of Paper (October 1938)",
+      "text": "Landing back in England, Chamberlain held aloft a joint declaration signed by himself and Hitler, greeted by clamorous crowds cheering him as a savior of humanity. His plastic smile radiated triumphant relief, and for a fleeting moment his leadership appeared entirely above reproach from his political colleagues. Only Churchill stood up in the Commons to shatter the celebration, pronouncing with historic clarity: 'You were given the choice between war and dishonour. You chose dishonour, and you will have war.'",
+      "targetWords": [
+        "clamorous",
+        "plastic",
+        "reproach"
+      ]
+    },
+    {
+      "id": 7,
+      "subtitle": "VII. The Broken Promise and the Fall of Prague (March 1939)",
+      "text": "The illusion of peace lasted less than six months. On March 15, 1939, German troops marched into Prague, destroying the remnants of Czechoslovakia and exposing the claim that Germany only sought ethnic unification as a lie. Hitler's promises were proven far from immutable; they were torn up at will. Even the British public recognized that Berlin's tendentious radio broadcasts were mere pretexts for conquest. The British government's sudden pivot to guarantee Poland's borders was an abrupt yet explicable reaction to total betrayal.",
+      "targetWords": [
+        "immutable",
+        "tendentious",
+        "explicable"
+      ]
+    },
+    {
+      "id": 8,
+      "subtitle": "VIII. The Channel Moat and the Race for Radar (1939–1940)",
+      "text": "Britain had long enjoyed an insular sense of security behind the natural fortress of the English Channel and the Royal Navy. But as Poland, France, and the Low Countries fell in swift succession during the blitzkrieg of 1940, Britain stood utterly alone. The nation faced a perilous dearth of rifles, ammunition, and trained divisions following the evacuation from Dunkirk. In response, factory workers and sedulous technicians worked round the clock assembling Spitfires and erecting the Chain Home radar towers that would decide the fate of the island.",
+      "targetWords": [
+        "insular",
+        "dearth",
+        "sedulous"
+      ]
+    },
+    {
+      "id": 9,
+      "subtitle": "IX. Blood, Toil, and the Dowding Net (Summer 1940)",
+      "text": "With Churchill now in 10 Downing Street, Britain adopted a stern posture of uncompromising resistance, promising 'blood, toil, tears and sweat.' In the Operations Rooms of Fighter Command, Hugh Dowding directed an innovative, robust air defense system that filtered real-time radar data and spotter reports straight to fighter squadrons. High above the white cliffs of Dover, intrepid Hurricane and Spitfire pilots—many barely twenty years old—scrambled repeatedly into the summer sun to intercept waves of Luftwaffe bombers.",
+      "targetWords": [
+        "stern",
+        "robust",
+        "intrepid"
+      ]
+    },
+    {
+      "id": 10,
+      "subtitle": "X. The Unbroken Island: Their Finest Hour (Autumn 1940)",
+      "text": "To protect the future of the nation, the government organized Operation Pied Piper, evacuating over a million city school children to salubrious country villages away from falling bombs. Even under the terrifying nightly pounding of the Blitz, Londoners displayed an irreverent humor, painting slogans across bombed shop windows and carrying on in underground tube stations. Britain's indefatigable endurance shattered Hitler's plan for Operation Sea Lion, proving to the world that democratic courage could hold the line against tyranny.",
+      "targetWords": [
+        "salubrious",
+        "irreverent",
+        "indefatigable"
+      ]
+    }
+  ],
+  "allTargetWords": [
+    "appease",
+    "arbitrary",
+    "archaic",
+    "clamorous",
+    "dearth",
+    "explicable",
+    "hyperbole",
+    "immutable",
+    "indefatigable",
+    "indolent",
+    "insular",
+    "intransigent",
+    "intrepid",
+    "irreverent",
+    "loathe",
+    "malign",
+    "malleable",
+    "neophyte",
+    "plastic",
+    "platitude",
+    "prescient",
+    "pristine",
+    "reproach",
+    "robust",
+    "salubrious",
+    "sanction",
+    "sedulous",
+    "soporific",
+    "stern",
+    "tendentious"
+  ],
+  "questions": [
+    {
+      "id": "set7-q1",
+      "category": "historical_fact",
+      "prompt": "What diplomatic agreement signed on September 30, 1938, permitted Nazi Germany to annex the Sudetenland border regions of Czechoslovakia?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The Munich Agreement",
+          "isCorrect": true
+        },
+        {
+          "id": "b",
+          "text": "The Treaty of Versailles",
+          "isCorrect": false
+        },
+        {
+          "id": "c",
+          "text": "The Locarno Treaties",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "text": "The Molotov-Ribbentrop Pact",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "Signed by Britain, France, Germany, and Italy, the Munich Agreement forced Czechoslovakia to cede its fortified Sudetenland border areas to Germany in exchange for an empty guarantee of European peace."
+    },
+    {
+      "id": "set7-q2",
+      "category": "historical_fact",
+      "prompt": "Which British Prime Minister famously returned from Munich waving a joint declaration and claiming he had achieved 'peace for our time'?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Neville Chamberlain",
+          "isCorrect": true
+        },
+        {
+          "id": "b",
+          "text": "Winston Churchill",
+          "isCorrect": false
+        },
+        {
+          "id": "c",
+          "text": "Stanley Baldwin",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "text": "Anthony Eden",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "Upon landing at Heston Aerodrome on September 30, 1938, Prime Minister Neville Chamberlain held aloft the paper signed with Hitler, telling cheering crowds that he believed it was 'peace for our time'."
+    },
+    {
+      "id": "set7-q3",
+      "category": "historical_fact",
+      "prompt": "What famous rejoinder did Winston Churchill deliver in the House of Commons criticizing the Munich Agreement?",
+      "options": [
+        {
+          "id": "a",
+          "text": "'You were given the choice between war and dishonour. You chose dishonour, and you will have war.'",
+          "isCorrect": true
+        },
+        {
+          "id": "b",
+          "text": "'Never in the field of human conflict was so much owed by so many to so few.'",
+          "isCorrect": false
+        },
+        {
+          "id": "c",
+          "text": "'We shall fight on the beaches, we shall fight on the landing grounds.'",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "text": "'An iron curtain has descended across the Continent.'",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "Speaking in the Commons debate in October 1938, Churchill delivered this famous rebuke of Chamberlain's appeasement policy, accurately forecasting that war would inevitably follow."
+    },
+    {
+      "id": "set7-q4",
+      "category": "historical_fact",
+      "prompt": "Which sovereign nation was completely barred from participating in the four-power negotiations at the 1938 Munich Conference despite its own borders being partitioned?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Czechoslovakia",
+          "isCorrect": true
+        },
+        {
+          "id": "b",
+          "text": "Poland",
+          "isCorrect": false
+        },
+        {
+          "id": "c",
+          "text": "Austria",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "text": "Belgium",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "Representatives of the Czechoslovak government were not permitted into the conference room and were forced to wait in a nearby hotel room, being presented with the final partition as an unavoidable fait accompli."
+    },
+    {
+      "id": "set7-q5",
+      "category": "historical_fact",
+      "prompt": "What was the revolutionary British air defense network that integrated Chain Home radar, observer reports, and centralized fighter control called?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The Dowding System",
+          "isCorrect": true
+        },
+        {
+          "id": "b",
+          "text": "The Enigma Network",
+          "isCorrect": false
+        },
+        {
+          "id": "c",
+          "text": "The Maginot Line",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "text": "The Churchill Radar Grid",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "Developed under Air Chief Marshal Hugh Dowding, head of RAF Fighter Command, the Dowding System used radar stations and telephone communications to direct fighter squadrons directly to incoming Luftwaffe raids."
+    },
+    {
+      "id": "set7-q6",
+      "category": "historical_fact",
+      "prompt": "What event in March 1938 saw Nazi Germany forcibly annex Austria into the German Reich without military resistance from Western powers?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The Anschluss",
+          "isCorrect": true
+        },
+        {
+          "id": "b",
+          "text": "Kristallnacht",
+          "isCorrect": false
+        },
+        {
+          "id": "c",
+          "text": "The Night of the Long Knives",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "text": "The March on Rome",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "The Anschluss (political union) occurred in March 1938 when German troops crossed into Austria following pressure and ultimatums against Austrian Chancellor Kurt Schuschnigg, annexing Austria into Nazi Germany."
+    },
+    {
+      "id": "set7-q7",
+      "category": "historical_fact",
+      "prompt": "What event in March 1939 finally shattered the British government's faith in Hitler's Munich promises and ended the policy of appeasement?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The German military occupation of Prague and the rest of Bohemia and Moravia",
+          "isCorrect": true
+        },
+        {
+          "id": "b",
+          "text": "The signing of the Tripartite Pact with Japan",
+          "isCorrect": false
+        },
+        {
+          "id": "c",
+          "text": "The bombing of Guernica in Spain",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "text": "The Battle of the Atlantic",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "When Hitler invaded the remaining Czech lands on March 15, 1939, violating the Munich Agreement and annexing non-German territory, Chamberlain recognized that Hitler's ambitions were unlimited, prompting British guarantees to Poland."
+    },
+    {
+      "id": "set7-q8",
+      "category": "historical_fact",
+      "prompt": "In his maiden speech as Prime Minister to the House of Commons on May 13, 1940, what did Winston Churchill famously state he had to offer?",
+      "options": [
+        {
+          "id": "a",
+          "text": "'Nothing to offer but blood, toil, tears and sweat'",
+          "isCorrect": true
+        },
+        {
+          "id": "b",
+          "text": "'Peace in our time and prosperity for our children'",
+          "isCorrect": false
+        },
+        {
+          "id": "c",
+          "text": "'A rapid naval victory across the Mediterranean'",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "text": "'A renegotiated armistice with Berlin'",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "Assuming leadership after Chamberlain resigned amidst the Norwegian campaign disaster, Churchill delivered his famous 'Blood, Toil, Tears and Sweat' address, rallying the British nation for total war."
+    },
+    {
+      "id": "set7-q9",
+      "category": "historical_fact",
+      "prompt": "What was the official British codename for the mass wartime evacuation of over 1.5 million children and mothers from urban centers to the countryside beginning in September 1939?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Operation Pied Piper",
+          "isCorrect": true
+        },
+        {
+          "id": "b",
+          "text": "Operation Dynamo",
+          "isCorrect": false
+        },
+        {
+          "id": "c",
+          "text": "Operation Overlord",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "text": "Operation Sea Lion",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "Operation Pied Piper was the government plan that relocated hundreds of thousands of urban children from London and other cities to rural foster homes to protect them from anticipated aerial bombing."
+    },
+    {
+      "id": "set7-q10",
+      "category": "historical_fact",
+      "prompt": "What planned German amphibious invasion of the British Isles was indefinitely postponed after the RAF defeated the Luftwaffe in the Battle of Britain?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Operation Sea Lion (Unternehmen Seelöwe)",
+          "isCorrect": true
+        },
+        {
+          "id": "b",
+          "text": "Operation Barbarossa",
+          "isCorrect": false
+        },
+        {
+          "id": "c",
+          "text": "Operation Bagration",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "text": "Operation Market Garden",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "Operation Sea Lion was Hitler's planned cross-Channel invasion of Great Britain, which required air superiority over southern England; when RAF Fighter Command denied this, the invasion was shelved in autumn 1940."
+    },
+    {
+      "id": "set7-q11",
+      "category": "vocab_in_context",
+      "targetWord": "appease",
+      "prompt": "In Paragraph 5, Chamberlain flew to Germany three times to 'appease the German dictator'. What does 'appease' mean?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Pacify or placate someone by acceding to their demands or granting concessions",
+          "isCorrect": true
+        },
+        {
+          "id": "b",
+          "text": "Declare immediate total war against an enemy state",
+          "isCorrect": false
+        },
+        {
+          "id": "c",
+          "text": "Construct secret military fortifications",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "text": "Impose harsh financial embargoes",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "'Appease' means to pacify, soothe, or conciliate an aggressor by acceding to their demands, typically at the expense of principles."
+    },
+    {
+      "id": "set7-q12",
+      "category": "vocab_in_context",
+      "targetWord": "prescient",
+      "prompt": "In Paragraph 2, Churchill's speeches warning of German rearmament were described as 'remarkably prescient'. What does 'prescient' mean?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Having or showing accurate foresight and knowledge of events before they take place",
+          "isCorrect": true
+        },
+        {
+          "id": "b",
+          "text": "Full of deceitful lies and fabrications",
+          "isCorrect": false
+        },
+        {
+          "id": "c",
+          "text": "Completely outdated and irrelevant to current events",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "text": "Overly polite and submissive in tone",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "'Prescient' means possessing foresight or prophetic insight, accurately predicting future developments before they occur."
+    },
+    {
+      "id": "set7-q13",
+      "category": "vocab_in_context",
+      "targetWord": "hyperbole",
+      "prompt": "In Paragraph 2, ministers in Whitehall dismissed Churchill's warnings as 'bombastic hyperbole'. What is 'hyperbole'?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Exaggerated statements or claims not meant to be taken literally",
+          "isCorrect": true
+        },
+        {
+          "id": "b",
+          "text": "Verifiable mathematical statistics",
+          "isCorrect": false
+        },
+        {
+          "id": "c",
+          "text": "Secret diplomatic agreements",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "text": "Formal declarations of military surrender",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "'Hyperbole' is intentional, dramatic exaggeration or extravagant overstatement used for rhetorical effect."
+    },
+    {
+      "id": "set7-q14",
+      "category": "vocab_in_context",
+      "targetWord": "arbitrary",
+      "prompt": "In Paragraph 3, Western observers witnessed the 'arbitrary redrawing of sovereign borders'. What does 'arbitrary' mean?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Based on random whim or tyrannical impulse rather than law, reason, or justice",
+          "isCorrect": true
+        },
+        {
+          "id": "b",
+          "text": "Carefully negotiated and unanimously ratified by international treaty",
+          "isCorrect": false
+        },
+        {
+          "id": "c",
+          "text": "Permanently fixed and impossible to modify",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "text": "Scientifically measured using geometric precision",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "'Arbitrary' describes actions or authority exercised on personal caprice or autocratic impulse without regard for reason or legal principle."
+    },
+    {
+      "id": "set7-q15",
+      "category": "vocab_in_context",
+      "targetWord": "pristine",
+      "prompt": "In Paragraph 4, Czechoslovakia possessed 'pristine concrete fortifications'. What does 'pristine' mean?",
+      "options": [
+        {
+          "id": "a",
+          "text": "In its original, unspoiled, flawless, and immaculate condition",
+          "isCorrect": true
+        },
+        {
+          "id": "b",
+          "text": "Crumbled, weathered, and decaying with age",
+          "isCorrect": false
+        },
+        {
+          "id": "c",
+          "text": "Hastily assembled with cheap materials",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "text": "Captured and looted by enemy soldiers",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "'Pristine' means in its original, untouched, uncorrupted, or immaculate state of excellence."
+    },
+    {
+      "id": "set7-q16",
+      "category": "vocab_in_context",
+      "targetWord": "platitude",
+      "prompt": "In Paragraph 5, Chamberlain celebrated with the 'moral platitude that he had secured peace with honour'. What is a 'platitude'?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A trite, shallow, or overused remark lacking original thought or sincerity",
+          "isCorrect": true
+        },
+        {
+          "id": "b",
+          "text": "A binding constitutional treaty signed in gold ink",
+          "isCorrect": false
+        },
+        {
+          "id": "c",
+          "text": "A military battle plan detailing troop movements",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "text": "A severe financial penalty imposed on a conquered nation",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "'Platitude' is a flat, dull, or trite remark, especially one uttered as if it were profound or meaningful."
+    },
+    {
+      "id": "set7-q17",
+      "category": "vocab_in_context",
+      "targetWord": "clamorous",
+      "prompt": "In Paragraph 6, Chamberlain was greeted by 'clamorous crowds' at the aerodrome. What does 'clamorous' signify?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Making a loud, vehement, noisy, and chaotic uproar",
+          "isCorrect": true
+        },
+        {
+          "id": "b",
+          "text": "Completely silent, somber, and mournful",
+          "isCorrect": false
+        },
+        {
+          "id": "c",
+          "text": "Small in number and sparsely distributed",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "text": "Armed with heavy artillery weapons",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "'Clamorous' means making a loud, vehement, and persistent sound or shouting in a confused, vocal uproar."
+    },
+    {
+      "id": "set7-q18",
+      "category": "vocab_in_context",
+      "targetWord": "dearth",
+      "prompt": "In Paragraph 8, Britain faced a 'perilous dearth of rifles and ammunition'. What is the meaning of 'dearth'?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A scarcity, severe lack, or inadequate supply of something",
+          "isCorrect": true
+        },
+        {
+          "id": "b",
+          "text": "An overwhelming, overflowing surplus of wealth",
+          "isCorrect": false
+        },
+        {
+          "id": "c",
+          "text": "A state of eternal military victory",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "text": "A formal decree of martial law",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "'Dearth' denotes a severe scarcity, lack, or shortage of food, supplies, or essential materials."
+    },
+    {
+      "id": "set7-q19",
+      "category": "vocab_in_context",
+      "targetWord": "intrepid",
+      "prompt": "In Paragraph 9, 'intrepid Hurricane and Spitfire pilots' scrambled into the summer sky. What does 'intrepid' convey?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Fearless, resolute, bold, and undaunted by danger",
+          "isCorrect": true
+        },
+        {
+          "id": "b",
+          "text": "Trembling with cowardice and reluctant to engage",
+          "isCorrect": false
+        },
+        {
+          "id": "c",
+          "text": "Inexperienced and untrained in aviation mechanics",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "text": "Exhausted and incapable of physical effort",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "'Intrepid' means resolutely fearless, undaunted, brave, and bold in facing peril."
+    },
+    {
+      "id": "set7-q20",
+      "category": "vocab_in_context",
+      "targetWord": "indefatigable",
+      "prompt": "In Paragraph 10, Britain's 'indefatigable endurance' shattered Hitler's invasion plans. What does 'indefatigable' mean?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Persisting tirelessly; incapable of being fatigued or subdued",
+          "isCorrect": true
+        },
+        {
+          "id": "b",
+          "text": "Easily broken, fragile, and short-lived",
+          "isCorrect": false
+        },
+        {
+          "id": "c",
+          "text": "Lacking enthusiasm and eager to give up",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "text": "Secretive and concealed beneath the ground",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "'Indefatigable' means incapable of being tired out; persistently tireless, relentless, and unflagging in effort."
+    }
+  ]
 }
 };
 
 export function getHistoricalStory(setNum: number): HistoricalStory | undefined {
-  if (setNum === 1 || setNum === 2 || setNum === 3 || setNum === 4 || setNum === 5 || setNum === 6) {
-    return HISTORICAL_STORIES[setNum as 1 | 2 | 3 | 4 | 5 | 6];
+  if (setNum >= 1 && setNum <= 7) {
+    return HISTORICAL_STORIES[setNum as 1 | 2 | 3 | 4 | 5 | 6 | 7];
   }
   return undefined;
 }

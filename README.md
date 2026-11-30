@@ -119,7 +119,7 @@ flowchart TD
 
 | Mode | Strategy Focus | GRE Application |
 | :--- | :--- | :--- |
-| **Historical Story Drills** | Narrative contextual immersion (Sets 1-6) | Reading comprehension & GRE vocabulary in context |
+| **Historical Story Drills** | Narrative contextual immersion (Sets 1-7) | Reading comprehension & GRE vocabulary in context |
 | **Polarity Math** | Classify connotations into `+`, `-`, or `0` | Algebraic elimination in Text Completion |
 | **Synonym Clusters** | Pair cross-set twins (*laconic* <-> *taciturn*) | Sentence Equivalence (finding twin pairs) |
 | **Antonym Traps** | Dissect extreme opposites and contrasting meanings | Identifying contrast transitions (`although`, `despite`) |
@@ -129,9 +129,9 @@ flowchart TD
 
 ---
 
-## Historical Story Drills (Sets 1-6 Available)
+## Historical Story Drills (Sets 1-7 Available)
 
-VocabEz introduces an immersive story-based learning experience specifically designed for Sets 1 through 6. Instead of isolated flashcards, learners read gripping, historically authentic narratives that weave in all 30 target words, followed by interactive quizzes testing both historical comprehension and vocabulary mastery:
+VocabEz introduces an immersive story-based learning experience specifically designed for Sets 1 through 7. Instead of isolated flashcards, learners read gripping, historically authentic narratives that weave in all 30 target words, followed by interactive quizzes testing both historical comprehension and vocabulary mastery:
 
 ### Set 1: The Twilight of the Republic (Rome, 44 BCE)
 - **Narrative Focus:** Follows the final months of the Roman Republic, Julius Caesar's perpetual dictatorship, the philosophical anguish of Marcus Tullius Cicero, and the conspiracy led by Marcus Junius Brutus on the Ides of March.
@@ -168,6 +168,12 @@ VocabEz introduces an immersive story-based learning experience specifically des
 - **Vocabulary Coverage:** All 30 words of Set 6 (*admonish*, *aesthetic*, *affectation*, *alleviate*, *analogous*, *bolster*, *chauvinistic*, *connoisseur*, *dissemble*, *dogged*, *dupe*, *empirical*, *engender*, *entitled*, *pertinacious*, *presumptuous*, *probity*, *proliferate*, *specious*, *spurious*, *subjectivebased*, *subvert*, *timorous*, *tortuous*, *tractable*, *transient*, *ubiquitous*, *underscore*, *venal*, *venerate*).
 - **Interactive Quizzes (20 Questions):** 10 questions on political philosophy and history (The Communist Manifesto, Eduard Bernstein, Marx's distribution principle, The State and Revolution, economic structures of mixed vs. command economies, Rosa Luxemburg, 1914 war credits, the Comintern's 21 Conditions, Clement Attlee, and the Nordic Model) and 10 questions testing contextual vocabulary.
 - **Route:** [vocabez.vercel.app/story/6](https://vocabez.vercel.app/story/6)
+
+### Set 7: The Gathering Storm: Appeasement, the Munich Betrayal, and the Battle of Britain (1935-1940)
+- **Narrative Focus:** Merges diplomatic and frontline perspectives across the countdown to World War II: the re-militarization of the Rhineland, Neville Chamberlain's policy of appeasement, Jan Masaryk's despair at the betrayal of Czechoslovakia in the 1938 Munich Agreement, Edouard Daladier's private foreboding, Winston Churchill's defiance, and Air Chief Marshal Hugh Dowding's radar-integrated defense during the Battle of Britain.
+- **Vocabulary Coverage:** All 30 words of Set 7 (*appease*, *arbitrary*, *archaic*, *clamorous*, *dearth*, *explicable*, *hyperbole*, *immutable*, *indefatigable*, *indolent*, *insular*, *intransigent*, *intrepid*, *irreverent*, *loathe*, *malign*, *malleable*, *neophyte*, *plastic*, *platitude*, *prescient*, *pristine*, *reproach*, *robust*, *salubrious*, *sanction*, *sedulous*, *soporific*, *stern*, *tendentious*).
+- **Interactive Quizzes (20 Questions):** 10 questions on interwar diplomacy and the Battle of Britain (Stresa Front collapse, the Rhineland crisis, the Munich Agreement, the Maginot Line delusion, the Dowding System, Radar Chain Home, Churchill's "The Few" address) and 10 questions testing contextual vocabulary.
+- **Route:** [vocabez.vercel.app/story/7](https://vocabez.vercel.app/story/7)
 
 ---
 
@@ -223,7 +229,7 @@ VocabEz/
 |   |   `-- ui/                      # Button3D, GuestWarningBanner
 |   |-- data/
 |   |   |-- enrichedVocab.json       # 810 Normalized GregMAT Words (Sets 1-27)
-|   |   `-- historicalStories.ts     # Authentic Narratives & 120 Story Quizzes (Sets 1-6)
+|   |   `-- historicalStories.ts     # Authentic Narratives & 140 Story Quizzes (Sets 1-7)
 |   |-- lib/
 |   |   |-- guestStorage.ts          # LocalStorage Engine + Supabase Cloud Sync
 |   |   |-- questionEngine.ts        # Dynamic GRE Question Generator
