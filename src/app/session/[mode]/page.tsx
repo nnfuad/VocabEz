@@ -15,6 +15,7 @@ import {
   Volume2,
   ShieldAlert,
   RotateCcw,
+  BookOpen,
 } from 'lucide-react';
 import confetti from 'canvas-confetti';
 import { sound } from '@/lib/soundEffects';
@@ -55,6 +56,8 @@ export default function SessionRunnerPage({
   const [isCompleted, setIsCompleted] = React.useState(false);
   const [showQuitModal, setShowQuitModal] = React.useState(false);
   const [outOfHearts, setOutOfHearts] = React.useState(false);
+  const [sessionSetNum, setSessionSetNum] = React.useState<number | undefined>(undefined);
+  const [storyUnlockStatus, setStoryUnlockStatus] = React.useState<'none' | 'unlocked' | 'newly_unlocked' | 'still_locked'>('none');
 
   React.useEffect(() => {
     params.then((p) => {
@@ -175,8 +178,10 @@ export default function SessionRunnerPage({
     // Save progress to guest storage & cloud sync
     const setParam = searchParams.get('set');
     const setNum = setParam ? parseInt(setParam, 10) : undefined;
+    const prevStats = guestStorage.getStats();
+    const wasAlreadyCompleted = setNum ? prevStats.completedSets.includes(setNum) : false;
 
-    guestStorage.recordSessionComplete({
+    const updatedStats = guestStorage.recordSessionComplete({
       earnedXp: earnedXp + (incorrectCount === 0 ? 25 : 0),
       correctCount,
       incorrectCount,
@@ -184,6 +189,15 @@ export default function SessionRunnerPage({
       reviewedWordIds,
       missedWordIds,
     });
+
+    if (setNum && [1, 2, 3, 4, 5, 6, 7].includes(setNum)) {
+      setSessionSetNum(setNum);
+      if (updatedStats.completedSets.includes(setNum)) {
+        setStoryUnlockStatus(wasAlreadyCompleted ? 'unlocked' : 'newly_unlocked');
+      } else {
+        setStoryUnlockStatus('still_locked');
+      }
+    }
   };
 
   // Keyboard shortcut listener (1-4 keys and Enter)
@@ -277,6 +291,40 @@ export default function SessionRunnerPage({
                 );
               })}
             </div>
+          </div>
+        )}
+
+        {/* Story Unlock Status for Sets 1-7 */}
+        {sessionSetNum && (storyUnlockStatus === 'newly_unlocked' || storyUnlockStatus === 'unlocked') && (
+          <div className="bg-gradient-to-r from-amber-50 to-orange-50 dark:from-amber-950/40 dark:to-orange-950/30 border-2 border-amber-300 dark:border-amber-700/70 rounded-2xl p-4 text-left space-y-3">
+            <div className="flex items-start gap-3">
+              <div className="w-9 h-9 rounded-xl bg-amber-500 text-white flex items-center justify-center shrink-0 mt-0.5 shadow-sm">
+                <BookOpen className="w-5 h-5" />
+              </div>
+              <div className="flex-1">
+                <span className="text-[10px] font-black uppercase tracking-widest text-amber-700 dark:text-amber-300">
+                  {storyUnlockStatus === 'newly_unlocked' ? 'Reward Unlocked!' : 'Story Available'}
+                </span>
+                <h4 className="text-sm font-black text-gray-900 dark:text-white">
+                  Set {sessionSetNum} Historical Story Unlocked
+                </h4>
+                <p className="text-xs text-gray-600 dark:text-gray-300 mt-0.5">
+                  Read the multi-perspective historical narrative featuring all 30 Set {sessionSetNum} words and test yourself on 20 story quizzes!
+                </p>
+              </div>
+            </div>
+            <Link
+              href={`/story/${sessionSetNum}`}
+              className="w-full py-2.5 px-4 rounded-xl bg-amber-500 hover:bg-amber-600 text-white text-xs font-black uppercase tracking-wider flex items-center justify-center gap-2 shadow-sm transition"
+            >
+              <BookOpen className="w-4 h-4" /> Read Set {sessionSetNum} Story & Quiz <ArrowRight className="w-4 h-4" />
+            </Link>
+          </div>
+        )}
+
+        {sessionSetNum && storyUnlockStatus === 'still_locked' && (
+          <div className="bg-gray-100 dark:bg-gray-800/80 border border-gray-200 dark:border-gray-700 rounded-2xl p-3.5 text-xs font-semibold text-gray-600 dark:text-gray-300">
+            Score <span className="font-black text-gray-900 dark:text-white">8/10 or higher</span> on Set {sessionSetNum} ({correctCount}/{questions.length} achieved) to complete the level and unlock its Historical Story!
           </div>
         )}
 

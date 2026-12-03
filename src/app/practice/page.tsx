@@ -12,9 +12,69 @@ import {
   BookOpen,
   ArrowRight,
   Filter,
+  Lock,
 } from 'lucide-react';
 import { Button3D } from '@/components/ui/Button3D';
 import { guestStorage, UserStats } from '@/lib/guestStorage';
+
+const STORY_CARDS = [
+  {
+    setNum: 1,
+    tag: 'Set 1 • Rome (44 BCE)',
+    title: 'Twilight of the Republic: Cicero & Caesar',
+    desc: 'The betrayal, philosophy, and collapse of Roman democracy with all 30 Set 1 words.',
+    tagColor: 'text-emerald-200',
+    footerColor: 'text-emerald-100',
+  },
+  {
+    setNum: 2,
+    tag: 'Set 2 • Italy (1610)',
+    title: 'Trial of Galileo: Astronomy & Inquisition',
+    desc: "Jupiter's moons, papal intrigue, and the Inquisition trial with all 30 Set 2 words.",
+    tagColor: 'text-sky-200',
+    footerColor: 'text-sky-100',
+  },
+  {
+    setNum: 3,
+    tag: 'Set 3 • Britain & Ireland (1642–1801)',
+    title: 'Crowned Isles: Civil War, Boyne, & Union',
+    desc: 'Cromwell, Boyne, Culloden, and Wolfe Tone across three kingdoms with all 30 Set 3 words.',
+    tagColor: 'text-rose-200',
+    footerColor: 'text-rose-100',
+  },
+  {
+    setNum: 4,
+    tag: 'Set 4 • USA (1787–1791)',
+    title: 'Forge of the Republic: Federalists & Bill of Rights',
+    desc: 'Hamilton, Madison, Jefferson, & Henry debate sovereignty with all 30 Set 4 words.',
+    tagColor: 'text-amber-200',
+    footerColor: 'text-amber-100',
+  },
+  {
+    setNum: 5,
+    tag: 'Set 5 • Germany (1961–1990)',
+    title: 'The Divided Sky: Berlin Wall & Reunification',
+    desc: 'Stasi secrets, Leipzig candles, and Bornholmer Straße breach with all 30 Set 5 words.',
+    tagColor: 'text-purple-200',
+    footerColor: 'text-purple-100',
+  },
+  {
+    setNum: 6,
+    tag: 'Set 6 • Ideology (1848–1989)',
+    title: 'Two Paths: Socialism vs Communism',
+    desc: 'Marx, Bernstein, Lenin, and Attlee trace reform versus revolution with all 30 Set 6 words.',
+    tagColor: 'text-red-200',
+    footerColor: 'text-red-100',
+  },
+  {
+    setNum: 7,
+    tag: 'Set 7 • Interwar & WWII (1935–1940)',
+    title: 'The Gathering Storm: Appeasement & Blitz',
+    desc: 'Chamberlain, Churchill, Munich betrayal, and the Battle of Britain with all 30 Set 7 words.',
+    tagColor: 'text-teal-200',
+    footerColor: 'text-teal-100',
+  },
+] as const;
 
 export default function PracticeHubPage() {
   const [stats, setStats] = React.useState<UserStats | null>(null);
@@ -25,6 +85,9 @@ export default function PracticeHubPage() {
   }, []);
 
   const weakCount = stats?.weakWordIds?.length || 0;
+  const completedSets = stats?.completedSets || [];
+  const nextSet = Array.from({ length: 27 }, (_, i) => i + 1).find((s) => !completedSets.includes(s)) ?? 28;
+  const unlockedStoriesCount = STORY_CARDS.filter((c) => completedSets.includes(c.setNum)).length;
 
   const strategies = [
     {
@@ -98,7 +161,7 @@ export default function PracticeHubPage() {
         </p>
       </div>
 
-      {/* Historical Story Drills Banner (Sets 1-7 Available) */}
+      {/* Historical Story Drills Banner (Sets 1-7 Unlocked per Level Completion) */}
       <div className="bg-gradient-to-r from-amber-500 via-orange-500 to-rose-500 rounded-3xl p-5 md:p-6 text-white shadow-sm border-b-4 border-amber-700">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-4">
           <div>
@@ -109,168 +172,85 @@ export default function PracticeHubPage() {
               Historical Narrative Drills & Quizzes
             </h2>
             <p className="text-xs md:text-sm font-semibold opacity-90 max-w-xl mt-1">
-              Read dramatic, multi-perspective historical narratives embedding all 30 words per set, then master both historical facts and context vocabulary!
+              Complete a level on your roadmap (score 8/10+) to unlock its historical narrative embedding all 30 words, plus 20 interactive story quizzes!
             </p>
           </div>
           <span className="text-xs font-extrabold px-3 py-1.5 rounded-full bg-white/20 shrink-0 self-start md:self-auto">
-            7 Historical Worlds (140 Quizzes)
+            {unlockedStoriesCount} / {STORY_CARDS.length} Stories Unlocked
           </span>
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3 pt-2">
-          {/* Set 1 Story Card */}
-          <Link
-            href="/story/1"
-            className="group p-4 rounded-2xl bg-white/10 hover:bg-white/20 border border-white/20 transition flex flex-col justify-between backdrop-blur-sm"
-          >
-            <div>
-              <span className="text-[10px] font-black uppercase tracking-widest text-emerald-200">
-                Set 1 • Rome (44 BCE)
-              </span>
-              <h3 className="text-sm font-black text-white group-hover:underline mt-0.5 line-clamp-2">
-                Twilight of the Republic: Cicero & Caesar
-              </h3>
-              <p className="text-xs text-white/80 line-clamp-2 mt-1">
-                The betrayal, philosophy, and collapse of Roman democracy with all 30 Set 1 words.
-              </p>
-            </div>
-            <div className="flex items-center justify-between text-xs font-black text-emerald-100 pt-3 mt-2 border-t border-white/10">
-              <span>Read + 20 Qs</span>
-              <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition" />
-            </div>
-          </Link>
+          {STORY_CARDS.map((card) => {
+            const isUnlocked = completedSets.includes(card.setNum);
+            const canPlaySetNow = card.setNum <= nextSet;
 
-          {/* Set 2 Story Card */}
-          <Link
-            href="/story/2"
-            className="group p-4 rounded-2xl bg-white/10 hover:bg-white/20 border border-white/20 transition flex flex-col justify-between backdrop-blur-sm"
-          >
-            <div>
-              <span className="text-[10px] font-black uppercase tracking-widest text-sky-200">
-                Set 2 • Italy (1610)
-              </span>
-              <h3 className="text-sm font-black text-white group-hover:underline mt-0.5 line-clamp-2">
-                Trial of Galileo: Astronomy & Inquisition
-              </h3>
-              <p className="text-xs text-white/80 line-clamp-2 mt-1">
-                Jupiter's moons, papal intrigue, and the Inquisition trial with all 30 Set 2 words.
-              </p>
-            </div>
-            <div className="flex items-center justify-between text-xs font-black text-sky-100 pt-3 mt-2 border-t border-white/10">
-              <span>Read + 20 Qs</span>
-              <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition" />
-            </div>
-          </Link>
+            if (isUnlocked) {
+              return (
+                <Link
+                  key={card.setNum}
+                  href={`/story/${card.setNum}`}
+                  className="group p-4 rounded-2xl bg-white/10 hover:bg-white/20 border border-white/20 transition flex flex-col justify-between backdrop-blur-sm"
+                >
+                  <div>
+                    <span className={`text-[10px] font-black uppercase tracking-widest ${card.tagColor}`}>
+                      {card.tag}
+                    </span>
+                    <h3 className="text-sm font-black text-white group-hover:underline mt-0.5 line-clamp-2">
+                      {card.title}
+                    </h3>
+                    <p className="text-xs text-white/80 line-clamp-2 mt-1">
+                      {card.desc}
+                    </p>
+                  </div>
+                  <div className={`flex items-center justify-between text-xs font-black ${card.footerColor} pt-3 mt-2 border-t border-white/10`}>
+                    <span>Read + 20 Qs</span>
+                    <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition" />
+                  </div>
+                </Link>
+              );
+            }
 
-          {/* Set 3 Story Card */}
-          <Link
-            href="/story/3"
-            className="group p-4 rounded-2xl bg-white/10 hover:bg-white/20 border border-white/20 transition flex flex-col justify-between backdrop-blur-sm"
-          >
-            <div>
-              <span className="text-[10px] font-black uppercase tracking-widest text-rose-200">
-                Set 3 • Britain & Ireland (1642–1801)
-              </span>
-              <h3 className="text-sm font-black text-white group-hover:underline mt-0.5 line-clamp-2">
-                Crowned Isles: Civil War, Boyne, & Union
-              </h3>
-              <p className="text-xs text-white/80 line-clamp-2 mt-1">
-                Cromwell, Boyne, Culloden, and Wolfe Tone across three kingdoms with all 30 Set 3 words.
-              </p>
-            </div>
-            <div className="flex items-center justify-between text-xs font-black text-rose-100 pt-3 mt-2 border-t border-white/10">
-              <span>Read + 20 Qs</span>
-              <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition" />
-            </div>
-          </Link>
-
-          {/* Set 4 Story Card */}
-          <Link
-            href="/story/4"
-            className="group p-4 rounded-2xl bg-white/10 hover:bg-white/20 border border-white/20 transition flex flex-col justify-between backdrop-blur-sm"
-          >
-            <div>
-              <span className="text-[10px] font-black uppercase tracking-widest text-amber-200">
-                Set 4 • USA (1787–1791)
-              </span>
-              <h3 className="text-sm font-black text-white group-hover:underline mt-0.5 line-clamp-2">
-                Forge of the Republic: Federalists & Bill of Rights
-              </h3>
-              <p className="text-xs text-white/80 line-clamp-2 mt-1">
-                Hamilton, Madison, Jefferson, & Henry debate sovereignty with all 30 Set 4 words.
-              </p>
-            </div>
-            <div className="flex items-center justify-between text-xs font-black text-amber-100 pt-3 mt-2 border-t border-white/10">
-              <span>Read + 20 Qs</span>
-              <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition" />
-            </div>
-          </Link>
-
-          {/* Set 5 Story Card */}
-          <Link
-            href="/story/5"
-            className="group p-4 rounded-2xl bg-white/10 hover:bg-white/20 border border-white/20 transition flex flex-col justify-between backdrop-blur-sm"
-          >
-            <div>
-              <span className="text-[10px] font-black uppercase tracking-widest text-purple-200">
-                Set 5 • Germany (1961–1990)
-              </span>
-              <h3 className="text-sm font-black text-white group-hover:underline mt-0.5 line-clamp-2">
-                The Divided Sky: Berlin Wall & Reunification
-              </h3>
-              <p className="text-xs text-white/80 line-clamp-2 mt-1">
-                Stasi secrets, Leipzig candles, and Bornholmer Straße breach with all 30 Set 5 words.
-              </p>
-            </div>
-            <div className="flex items-center justify-between text-xs font-black text-purple-100 pt-3 mt-2 border-t border-white/10">
-              <span>Read + 20 Qs</span>
-              <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition" />
-            </div>
-          </Link>
-
-          {/* Set 6 Story Card */}
-          <Link
-            href="/story/6"
-            className="group p-4 rounded-2xl bg-white/10 hover:bg-white/20 border border-white/20 transition flex flex-col justify-between backdrop-blur-sm"
-          >
-            <div>
-              <span className="text-[10px] font-black uppercase tracking-widest text-red-200">
-                Set 6 • Ideology (1848–1989)
-              </span>
-              <h3 className="text-sm font-black text-white group-hover:underline mt-0.5 line-clamp-2">
-                Two Paths: Socialism vs Communism
-              </h3>
-              <p className="text-xs text-white/80 line-clamp-2 mt-1">
-                Marx, Bernstein, Lenin, and Attlee trace reform versus revolution with all 30 Set 6 words.
-              </p>
-            </div>
-            <div className="flex items-center justify-between text-xs font-black text-red-100 pt-3 mt-2 border-t border-white/10">
-              <span>Read + 20 Qs</span>
-              <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition" />
-            </div>
-          </Link>
-
-          {/* Set 7 Story Card */}
-          <Link
-            href="/story/7"
-            className="group p-4 rounded-2xl bg-white/10 hover:bg-white/20 border border-white/20 transition flex flex-col justify-between backdrop-blur-sm"
-          >
-            <div>
-              <span className="text-[10px] font-black uppercase tracking-widest text-teal-200">
-                Set 7 • Interwar & WWII (1935–1940)
-              </span>
-              <h3 className="text-sm font-black text-white group-hover:underline mt-0.5 line-clamp-2">
-                The Gathering Storm: Appeasement & Blitz
-              </h3>
-              <p className="text-xs text-white/80 line-clamp-2 mt-1">
-                Chamberlain, Churchill, Munich betrayal, and the Battle of Britain with all 30 Set 7 words.
-              </p>
-            </div>
-            <div className="flex items-center justify-between text-xs font-black text-teal-100 pt-3 mt-2 border-t border-white/10">
-              <span>Read + 20 Qs</span>
-              <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition" />
-            </div>
-          </Link>
+            return (
+              <div
+                key={card.setNum}
+                className="p-4 rounded-2xl bg-black/20 border border-white/15 transition flex flex-col justify-between backdrop-blur-sm opacity-85"
+              >
+                <div>
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="text-[10px] font-black uppercase tracking-widest text-white/60">
+                      {card.tag}
+                    </span>
+                    <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-black/30 text-[10px] font-black uppercase tracking-wider text-white/80 shrink-0">
+                      <Lock className="w-2.5 h-2.5" /> Locked
+                    </span>
+                  </div>
+                  <h3 className="text-sm font-black text-white/80 mt-0.5 line-clamp-2">
+                    {card.title}
+                  </h3>
+                  <p className="text-xs text-white/60 line-clamp-2 mt-1">
+                    Complete Set {card.setNum} (8/10+) to unlock this story and 20 quizzes.
+                  </p>
+                </div>
+                <div className="pt-3 mt-2 border-t border-white/10">
+                  {canPlaySetNow ? (
+                    <Link
+                      href={`/session/set_quiz?set=${card.setNum}`}
+                      className="flex items-center justify-between text-xs font-black text-amber-200 hover:text-white transition"
+                    >
+                      <span>Play Set {card.setNum} to Unlock</span>
+                      <ArrowRight className="w-4 h-4" />
+                    </Link>
+                  ) : (
+                    <div className="flex items-center justify-between text-xs font-bold text-white/60">
+                      <span>Finish Sets 1–{card.setNum}</span>
+                      <Lock className="w-3.5 h-3.5" />
+                    </div>
+                  )}
+                </div>
+              </div>
+            );
+          })}
         </div>
       </div>
 

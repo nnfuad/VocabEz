@@ -187,12 +187,21 @@ export default function DashboardPage() {
                         {set.sampleWords.slice(0, 2).join(', ')}...
                       </p>
                       {[1, 2, 3, 4, 5, 6, 7].includes(set.setNum) && (
-                        <Link
-                          href={`/story/${set.setNum}`}
-                          className="mt-1.5 inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-amber-100 hover:bg-amber-200 dark:bg-amber-950/60 dark:hover:bg-amber-900/60 text-amber-800 dark:text-amber-200 text-[10px] font-black uppercase tracking-wider transition shadow-sm border border-amber-300 dark:border-amber-700"
-                        >
-                          <BookOpen className="w-3 h-3 text-amber-600 dark:text-amber-400" /> Story & Quiz
-                        </Link>
+                        isCompleted ? (
+                          <Link
+                            href={`/story/${set.setNum}`}
+                            className="mt-1.5 inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-amber-100 hover:bg-amber-200 dark:bg-amber-950/60 dark:hover:bg-amber-900/60 text-amber-800 dark:text-amber-200 text-[10px] font-black uppercase tracking-wider transition shadow-sm border border-amber-300 dark:border-amber-700"
+                          >
+                            <BookOpen className="w-3 h-3 text-amber-600 dark:text-amber-400" /> Story & Quiz
+                          </Link>
+                        ) : (
+                          <span
+                            title={`Complete Set ${set.setNum} (score 8/10+) to unlock this story`}
+                            className="mt-1.5 inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-gray-100 dark:bg-gray-800/80 text-gray-400 dark:text-gray-500 text-[10px] font-bold uppercase tracking-wider border border-gray-200 dark:border-gray-700 cursor-not-allowed"
+                          >
+                            <Lock className="w-2.5 h-2.5" /> Story Locked
+                          </span>
+                        )
                       )}
                     </div>
                   </div>

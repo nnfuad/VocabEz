@@ -19,6 +19,7 @@ import {
   GraduationCap,
   Scale,
   X,
+  Lock,
 } from 'lucide-react';
 import confetti from 'canvas-confetti';
 import { getHistoricalStory, HistoricalStory, StoryQuizQuestion } from '@/data/historicalStories';
@@ -27,6 +28,16 @@ import { EnrichedVocabWord } from '@/types/vocab';
 import { Button3D } from '@/components/ui/Button3D';
 import { sound } from '@/lib/soundEffects';
 import { guestStorage } from '@/lib/guestStorage';
+
+const STORY_TABS = [
+  { set: 1, label: 'Set 1: Rome (44 BCE)', activeClass: 'bg-[#58CC02]', nextText: 'Next: Set 2 Story' },
+  { set: 2, label: 'Set 2: Galileo (1610)', activeClass: 'bg-[#1CB0F6]', nextText: 'Next: Set 2 Story' },
+  { set: 3, label: 'Set 3: Britain (1642)', activeClass: 'bg-[#FF4B4B]', nextText: 'Next: Set 3 (Britain)' },
+  { set: 4, label: 'Set 4: USA (1787)', activeClass: 'bg-[#FF9600]', nextText: 'Next: Set 4 (USA)' },
+  { set: 5, label: 'Set 5: Germany (1989)', activeClass: 'bg-[#CE82FF]', nextText: 'Next: Set 5 (Germany)' },
+  { set: 6, label: 'Set 6: Ideology (1848)', activeClass: 'bg-[#E53E3E]', nextText: 'Next: Set 6 (Ideology)' },
+  { set: 7, label: 'Set 7: Munich (1938)', activeClass: 'bg-[#0D9488]', nextText: 'Next: Set 7 (Munich)' },
+] as const;
 
 const allVocabWords: EnrichedVocabWord[] = enrichedVocabData as EnrichedVocabWord[];
 const vocabWordMap = new Map<string, EnrichedVocabWord>();
@@ -42,6 +53,9 @@ export default function HistoricalStoryPage() {
 
   const story = getHistoricalStory(setNum);
 
+  // Access control state (unlocked upon completing the corresponding set)
+  const [completedSets, setCompletedSets] = React.useState<number[] | null>(null);
+
   // View state: 'read' | 'quiz'
   const [activeTab, setActiveTab] = React.useState<'read' | 'quiz'>('read');
   const [selectedWord, setSelectedWord] = React.useState<EnrichedVocabWord | null>(null);
@@ -53,6 +67,11 @@ export default function HistoricalStoryPage() {
   const [answerState, setAnswerState] = React.useState<'idle' | 'correct' | 'incorrect'>('idle');
   const [score, setScore] = React.useState(0);
   const [quizFinished, setQuizFinished] = React.useState(false);
+
+  React.useEffect(() => {
+    const userStats = guestStorage.getStats();
+    setCompletedSets(userStats.completedSets || []);
+  }, [setNum]);
 
   // Filter questions based on category
   const filteredQuestions: StoryQuizQuestion[] = React.useMemo(() => {
@@ -130,51 +149,119 @@ export default function HistoricalStoryPage() {
       <div className="max-w-2xl mx-auto py-16 text-center select-none space-y-4">
         <h1 className="text-2xl font-black text-gray-900 dark:text-white">Story Not Found</h1>
         <p className="text-sm text-gray-500">
-          Historical stories are currently available for Sets 1 through 7.
+          Historical stories are currently available for Sets 1 through 7. Complete each set to unlock its story!
         </p>
-        <div className="flex flex-wrap justify-center gap-2 pt-4">
+        <div className="pt-4">
           <Link
-            href="/story/1"
-            className="px-4 py-2 rounded-2xl bg-[#58CC02] text-white text-xs font-black uppercase tracking-wider"
+            href="/dashboard"
+            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-2xl bg-[#58CC02] text-white text-xs font-black uppercase tracking-wider"
           >
-            Set 1: Rome (44 BCE)
+            Go to Learning Roadmap <ArrowRight className="w-4 h-4" />
           </Link>
+        </div>
+      </div>
+    );
+  }
+
+  if (completedSets === null) {
+    return (
+      <div className="flex flex-col items-center justify-center min-h-[60vh] text-center p-6 select-none">
+        <div className="w-14 h-14 rounded-full border-4 border-[#58CC02] border-t-transparent animate-spin mb-4" />
+        <p className="text-sm font-black text-gray-600 dark:text-gray-300">Checking story unlock status...</p>
+      </div>
+    );
+  }
+
+  const isStoryUnlocked = completedSets.includes(setNum);
+  const nextPlayableSet = Array.from({ length: 27 }, (_, i) => i + 1).find((s) => !completedSets.includes(s)) ?? 28;
+  const nextStoryTab = STORY_TABS.find((t) => t.set === setNum + 1);
+
+  const renderQuickSwitcher = () => (
+    <div className="flex items-center gap-1.5 p-1 bg-white dark:bg-[#202F36] rounded-2xl border-2 border-gray-200 dark:border-gray-700/60 text-xs font-black overflow-x-auto no-scrollbar scroll-touch max-w-full">
+      {STORY_TABS.map((tab) => {
+        const isTabUnlocked = completedSets.includes(tab.set);
+        const isActive = setNum === tab.set;
+        return (
           <Link
-            href="/story/2"
-            className="px-4 py-2 rounded-2xl bg-[#1CB0F6] text-white text-xs font-black uppercase tracking-wider"
+            key={tab.set}
+            href={`/story/${tab.set}`}
+            className={`inline-flex items-center gap-1 px-3 py-1.5 rounded-xl whitespace-nowrap transition ${
+              isActive
+                ? `${tab.activeClass} text-white shadow-sm`
+                : isTabUnlocked
+                ? 'text-gray-600 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white'
+                : 'text-gray-400 dark:text-gray-500 opacity-75 hover:opacity-100'
+            }`}
           >
-            Set 2: Galileo (1610)
+            {!isTabUnlocked && <Lock className="w-3 h-3 shrink-0" />}
+            {tab.label}
           </Link>
+        );
+      })}
+    </div>
+  );
+
+  if (!isStoryUnlocked) {
+    const canPlaySetNow = setNum <= nextPlayableSet;
+
+    return (
+      <div className="max-w-3xl mx-auto space-y-6 select-none pb-12">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <Link
-            href="/story/3"
-            className="px-4 py-2 rounded-2xl bg-rose-600 text-white text-xs font-black uppercase tracking-wider"
+            href="/dashboard"
+            className="inline-flex items-center gap-1.5 text-xs font-black uppercase tracking-wider text-gray-500 hover:text-gray-900 dark:hover:text-white transition"
           >
-            Set 3: Britain (1642)
+            <ArrowLeft className="w-4 h-4" /> Back to Roadmap
           </Link>
-          <Link
-            href="/story/4"
-            className="px-4 py-2 rounded-2xl bg-amber-600 text-white text-xs font-black uppercase tracking-wider"
-          >
-            Set 4: USA (1787)
-          </Link>
-          <Link
-            href="/story/5"
-            className="px-4 py-2 rounded-2xl bg-slate-700 text-white text-xs font-black uppercase tracking-wider"
-          >
-            Set 5: Germany (1989)
-          </Link>
-          <Link
-            href="/story/6"
-            className="px-4 py-2 rounded-2xl bg-red-700 text-white text-xs font-black uppercase tracking-wider"
-          >
-            Set 6: Ideology (1848)
-          </Link>
-          <Link
-            href="/story/7"
-            className="px-4 py-2 rounded-2xl bg-teal-700 text-white text-xs font-black uppercase tracking-wider"
-          >
-            Set 7: Munich (1938)
-          </Link>
+          {renderQuickSwitcher()}
+        </div>
+
+        <div className="bg-white dark:bg-[#202F36] border-2 border-gray-200 dark:border-gray-700/60 rounded-3xl p-8 md:p-10 text-center shadow-sm space-y-5">
+          <div className="w-20 h-20 rounded-full bg-amber-100 dark:bg-amber-950/50 border-4 border-amber-400 dark:border-amber-600 flex items-center justify-center mx-auto text-amber-600 dark:text-amber-400">
+            <Lock className="w-9 h-9" />
+          </div>
+
+          <div className="space-y-2 max-w-lg mx-auto">
+            <span className="inline-block px-3 py-1 rounded-full bg-amber-100 dark:bg-amber-950/60 text-amber-800 dark:text-amber-300 text-[11px] font-black uppercase tracking-wider">
+              Set {setNum} • {story.historicalPeriod}
+            </span>
+            <h1 className="text-2xl md:text-3xl font-black text-gray-900 dark:text-white">
+              Story Locked
+            </h1>
+            <p className="text-sm font-bold text-gray-700 dark:text-gray-200">
+              {story.title}
+            </p>
+            <p className="text-xs md:text-sm font-medium text-gray-500 dark:text-gray-400 leading-relaxed">
+              {canPlaySetNow
+                ? `Complete Set ${setNum} (score 8/10 or higher in the Set ${setNum} quiz) to unlock this multi-perspective historical story and its 20 quizzes.`
+                : `Progress through your Learning Roadmap up to Set ${setNum} and complete Set ${setNum} (score 8/10 or higher) to unlock this historical story and its 20 quizzes.`}
+            </p>
+          </div>
+
+          <div className="flex flex-col sm:flex-row items-center justify-center gap-3 pt-2">
+            {canPlaySetNow ? (
+              <Link href={`/session/set_quiz?set=${setNum}`}>
+                <Button3D variant="green" size="lg">
+                  <span className="flex items-center gap-2">
+                    Complete Set {setNum} to Unlock <ArrowRight className="w-4 h-4" />
+                  </span>
+                </Button3D>
+              </Link>
+            ) : (
+              <Link href="/dashboard">
+                <Button3D variant="green" size="lg">
+                  <span className="flex items-center gap-2">
+                    Go to Roadmap (Current: Set {nextPlayableSet}) <ArrowRight className="w-4 h-4" />
+                  </span>
+                </Button3D>
+              </Link>
+            )}
+            <Link href="/practice">
+              <Button3D variant="gray" size="md">
+                Back to Practice Hub
+              </Button3D>
+            </Link>
+          </div>
         </div>
       </div>
     );
@@ -221,78 +308,7 @@ export default function HistoricalStoryPage() {
         </Link>
 
         {/* Story Quick Switcher */}
-        <div className="flex items-center gap-1.5 p-1 bg-white dark:bg-[#202F36] rounded-2xl border-2 border-gray-200 dark:border-gray-700/60 text-xs font-black overflow-x-auto no-scrollbar scroll-touch max-w-full">
-          <Link
-            href="/story/1"
-            className={`px-3 py-1.5 rounded-xl whitespace-nowrap transition ${
-              setNum === 1
-                ? 'bg-[#58CC02] text-white shadow-sm'
-                : 'text-gray-500 hover:text-gray-900 dark:hover:text-white'
-            }`}
-          >
-            Set 1: Rome (44 BCE)
-          </Link>
-          <Link
-            href="/story/2"
-            className={`px-3 py-1.5 rounded-xl whitespace-nowrap transition ${
-              setNum === 2
-                ? 'bg-[#1CB0F6] text-white shadow-sm'
-                : 'text-gray-500 hover:text-gray-900 dark:hover:text-white'
-            }`}
-          >
-            Set 2: Galileo (1610)
-          </Link>
-          <Link
-            href="/story/3"
-            className={`px-3 py-1.5 rounded-xl whitespace-nowrap transition ${
-              setNum === 3
-                ? 'bg-[#FF4B4B] text-white shadow-sm'
-                : 'text-gray-500 hover:text-gray-900 dark:hover:text-white'
-            }`}
-          >
-            Set 3: Britain (1642)
-          </Link>
-          <Link
-            href="/story/4"
-            className={`px-3 py-1.5 rounded-xl whitespace-nowrap transition ${
-              setNum === 4
-                ? 'bg-[#FF9600] text-white shadow-sm'
-                : 'text-gray-500 hover:text-gray-900 dark:hover:text-white'
-            }`}
-          >
-            Set 4: USA (1787)
-          </Link>
-          <Link
-            href="/story/5"
-            className={`px-3 py-1.5 rounded-xl whitespace-nowrap transition ${
-              setNum === 5
-                ? 'bg-[#CE82FF] text-white shadow-sm'
-                : 'text-gray-500 hover:text-gray-900 dark:hover:text-white'
-            }`}
-          >
-            Set 5: Germany (1989)
-          </Link>
-          <Link
-            href="/story/6"
-            className={`px-3 py-1.5 rounded-xl whitespace-nowrap transition ${
-              setNum === 6
-                ? 'bg-[#E53E3E] text-white shadow-sm'
-                : 'text-gray-500 hover:text-gray-900 dark:hover:text-white'
-            }`}
-          >
-            Set 6: Ideology (1848)
-          </Link>
-          <Link
-            href="/story/7"
-            className={`px-3 py-1.5 rounded-xl whitespace-nowrap transition ${
-              setNum === 7
-                ? 'bg-[#0D9488] text-white shadow-sm'
-                : 'text-gray-500 hover:text-gray-900 dark:hover:text-white'
-            }`}
-          >
-            Set 7: Munich (1938)
-          </Link>
-        </div>
+        {renderQuickSwitcher()}
       </div>
 
       {/* Hero Header Card */}
@@ -632,53 +648,29 @@ export default function HistoricalStoryPage() {
                 <Button3D variant="gray" onClick={() => setActiveTab('read')}>
                   <BookOpen className="w-4 h-4 mr-1.5" /> Re-read Story
                 </Button3D>
-                {setNum === 1 && (
-                  <Link
-                    href="/story/2"
-                    className="px-5 py-3 rounded-2xl bg-[#1CB0F6] text-white text-xs font-black uppercase tracking-wider hover:bg-[#1899D6] transition"
-                  >
-                    Next: Set 2 Story
-                  </Link>
-                )}
-                {setNum === 2 && (
-                  <Link
-                    href="/story/3"
-                    className="px-5 py-3 rounded-2xl bg-[#FF4B4B] text-white text-xs font-black uppercase tracking-wider hover:bg-[#E03B3B] transition"
-                  >
-                    Next: Set 3 (Britain)
-                  </Link>
-                )}
-                {setNum === 3 && (
-                  <Link
-                    href="/story/4"
-                    className="px-5 py-3 rounded-2xl bg-[#FF9600] text-white text-xs font-black uppercase tracking-wider hover:bg-[#E68700] transition"
-                  >
-                    Next: Set 4 (USA)
-                  </Link>
-                )}
-                {setNum === 4 && (
-                  <Link
-                    href="/story/5"
-                    className="px-5 py-3 rounded-2xl bg-[#CE82FF] text-white text-xs font-black uppercase tracking-wider hover:bg-[#B86BE6] transition"
-                  >
-                    Next: Set 5 (Germany)
-                  </Link>
-                )}
-                {setNum === 5 && (
-                  <Link
-                    href="/story/6"
-                    className="px-5 py-3 rounded-2xl bg-[#E53E3E] text-white text-xs font-black uppercase tracking-wider hover:bg-[#C53030] transition"
-                  >
-                    Next: Set 6 (Ideology)
-                  </Link>
-                )}
-                {setNum === 6 && (
-                  <Link
-                    href="/story/7"
-                    className="px-5 py-3 rounded-2xl bg-[#0D9488] text-white text-xs font-black uppercase tracking-wider hover:bg-[#0F766E] transition"
-                  >
-                    Next: Set 7 (Munich)
-                  </Link>
+                {nextStoryTab && (
+                  completedSets.includes(nextStoryTab.set) ? (
+                    <Link
+                      href={`/story/${nextStoryTab.set}`}
+                      className={`px-5 py-3 rounded-2xl ${nextStoryTab.activeClass} text-white text-xs font-black uppercase tracking-wider hover:opacity-90 transition`}
+                    >
+                      {nextStoryTab.nextText}
+                    </Link>
+                  ) : nextStoryTab.set <= nextPlayableSet ? (
+                    <Link
+                      href={`/session/set_quiz?set=${nextStoryTab.set}`}
+                      className="px-5 py-3 rounded-2xl bg-[#1CB0F6] text-white text-xs font-black uppercase tracking-wider hover:bg-[#1899D6] transition inline-flex items-center gap-1.5"
+                    >
+                      Unlock Set {nextStoryTab.set} Story <ArrowRight className="w-3.5 h-3.5" />
+                    </Link>
+                  ) : (
+                    <Link
+                      href="/dashboard"
+                      className="px-5 py-3 rounded-2xl bg-amber-100 dark:bg-amber-950/60 text-amber-800 dark:text-amber-200 text-xs font-black uppercase tracking-wider inline-flex items-center gap-1.5 border border-amber-300 dark:border-amber-700"
+                    >
+                      <Lock className="w-3.5 h-3.5" /> Complete Set {nextStoryTab.set} to Unlock Next Story
+                    </Link>
+                  )
                 )}
                 <Link
                   href="/practice"
